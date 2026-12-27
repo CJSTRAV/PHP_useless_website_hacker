@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hacker Typer</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--b:50;--fs:24px;--bg:#0c0c0c;--fg:#ccc;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#000}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000}
+#crt{position:relative;height:100%;max-width:1100px;margin:0 auto;background:var(--bg);color:var(--fg);font:var(--fs)/1.05 "VT323","Lucida Console",monospace;display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--b)*.7px)/calc(var(--b)*.6px);user-select:none;-webkit-font-smoothing:none;text-rendering:optimizeSpeed}
+#crt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:inset 0 0 calc(var(--b)*2.2px) calc(var(--b)*.24px) rgba(0,0,0,.88),inset 0 0 calc(var(--b)*.5px) calc(var(--b)*.1px) rgba(0,0,0,.9);background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.38) 100%)}
+body:not(.nofx):not(.nopix):not(.green) #crt{text-shadow:-1px 0 rgba(255,40,40,.5),1px 0 rgba(40,120,255,.5)}
+#screen{tab-size:4;flex:1;padding:16px calc(20px + var(--b)*.24px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;white-space:pre-wrap;word-break:break-all}
+#status{display:none;justify-content:flex-end;gap:8px;padding:0 30px 8px;font-size:calc(var(--fs)*.83);text-shadow:none!important}
+#status button{background:#1d1d1d;color:#ccc;border:0;font:inherit;padding:0 10px;cursor:pointer}
+@media(pointer:coarse){#status{display:flex}}
+.t{font-weight:400;color:#000}
+.g{background:#55ff55}.y{background:#ffff55}.r{background:#ff5555}.c{background:#55ffff}.m{background:#ff55ff}.b{background:#5555ff;color:#fff}
+.yl{color:#ffff55}.rd{color:#ff5555}.gn{color:#55ff55}.pu{color:#ff55ff}.cy{color:#55ffff}
+.cs{font-style:normal;animation:bl 1s steps(1) infinite}
+.cs.b{background:#ccc;color:#000}
+.cs.u{border-bottom:3px solid #ccc}
+.cs.l{box-shadow:inset 2px 0 #ccc}
+@keyframes bl{50%{background:transparent;color:inherit;border-color:transparent;box-shadow:none}}
+.pb{display:inline-block;width:240px;max-width:45vw;height:14px;margin-right:12px;vertical-align:middle;background:repeating-conic-gradient(#777 0 25%,var(--bg) 0 50%) 0 0/4px 4px}
+.pb i{display:block;height:100%;width:0;background:#e6e6e6}
+.pb.gy i{background:#666}.pb.gn i{background:#55ff55}.pb.pu i{background:#ff55ff}
+.pb.sq{background:none}.pb.sq i{background:repeating-linear-gradient(90deg,#e6e6e6 0 6px,transparent 6px 8px)}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden;
+background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%);animation:fl .1s infinite alternate}
+body:not(.noglare) .fx{background:radial-gradient(ellipse at 22% 10%,rgba(255,255,255,.08),rgba(255,255,255,0) 40%),radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+body.noglare .fx{animation:none}body.noglare .fx::before,body.noglare .fx::after{display:none}
+.px{position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.3) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(to right,rgba(255,0,0,.07) 0 1px,rgba(0,255,0,.07) 1px 2px,rgba(0,0,255,.07) 2px 3px)}body.nofx .px,body.nopix .px{display:none}
+.fx::after{content:"";position:absolute;left:0;right:0;height:90px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.05),rgba(255,255,255,0));animation:roll 7s linear infinite}
+@keyframes fl{to{opacity:.92}}
+@keyframes roll{from{top:-90px}to{top:100%}}
+.fx::before{content:"";position:absolute;inset:-60px;opacity:.17;animation:ns .35s steps(1) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes ns{0%{transform:translate(0,0)}20%{transform:translate(-37px,23px)}40%{transform:translate(29px,-41px)}60%{transform:translate(-18px,-30px)}80%{transform:translate(41px,35px)}}
+#term{position:fixed;inset:0;z-index:7;max-width:1100px;margin:0 auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:#04120d;color:#5dffb0;font:var(--fs)/1.15 "VT323","Lucida Console",monospace;display:none;flex-direction:column;text-shadow:0 0 6px rgba(93,255,176,.6);user-select:none}
+#term.on{display:flex}
+#term{border-radius:calc(var(--b)*.7px)/calc(var(--b)*.6px);overflow:hidden;box-shadow:inset 0 0 calc(var(--b)*2.2px) calc(var(--b)*.24px) rgba(0,0,0,.88)}
+#term .tt{background:#55ffff;color:#0a7a5a;margin:10px 14px 0;padding:0 6px;text-shadow:none}
+#term .tb{flex:1;display:flex;gap:16px;padding:12px 14px;min-height:0;position:relative}
+#term .fl{width:30%;min-width:110px;display:flex;flex-direction:column}
+#term .fh{margin-bottom:6px}
+#term .fo{flex:1;margin-bottom:10px;border:1px solid #5dffb0;padding:2px 6px;cursor:pointer}
+#term .fo.sel{background:rgba(93,255,176,.14);box-shadow:0 0 8px rgba(93,255,176,.5)}
+#term .rt{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+#term .mg{border:1px solid #5dffb0;padding:6px 8px;min-height:2.4em}
+#term .bd2{flex:1;border:1px solid #5dffb0;padding:4px 8px;overflow:hidden;min-height:0}
+#term .p{margin-bottom:1em}
+#term .ft{padding:0 14px 10px;cursor:pointer}
+#term svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.nofx .fx,body.nofx #crt::after{display:none}
+body.nofx #crt,body.nofx #term{border-radius:0}
+.lgw{display:inline-block;margin:4px 0}
+.lg{border:5px double currentColor;padding:2px 22px 4px;line-height:1.1}
+.lgs{height:9px;margin:4px 0 0 12px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 10px);opacity:.5}
+.spr{display:inline-grid;grid-template-columns:repeat(8,8px);grid-auto-rows:8px;gap:1px}
+.spr u{display:block;text-decoration:none}.spr u.on{background:currentColor}
+#set{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:8;width:min(560px,92vw);background:#050a07;color:#55ff55;border:4px double #55ff55;padding:8px 18px 14px;font:24px/1.3 "VT323","Lucida Console",monospace;display:none;user-select:none}
+#set.on{display:block}
+#set h3{margin:0 0 8px;text-align:center;font-weight:400;border-bottom:1px solid #55ff55;letter-spacing:3px}
+#set .sr{padding:0 6px;cursor:pointer;white-space:pre-wrap}
+#set .sr.sel{background:#55ff55;color:#050a07}#set .sr.dim{opacity:.45}
+#set input[type=range]{width:130px;vertical-align:middle;accent-color:#55ff55}
+#set .hn{margin-top:10px;color:#888;font-size:20px}
+body.tt-ps{--bg:#012456;--fg:#eeedf0}
+body.tt-mac{--bg:#141414;--fg:#f2f2f2}
+body.tt-dos{--bg:#000;--fg:#aaa}
+body.tt-bios{--bg:#0000a8;--fg:#fff}
+body.green #crt{background:#021006;color:#35ff6a}
+body.green:not(.nofx) #crt{text-shadow:0 0 6px rgba(53,255,106,.55)}
+body.green .rd,body.green .gn,body.green .pu,body.green .cy,body.green .yl{color:#35ff6a}
+body.green .t{color:#021006;background:#35ff6a}
+body.green .cs.b{background:#35ff6a;color:#021006}
+body.green .cs.u{border-bottom-color:#35ff6a}body.green .cs.l{box-shadow:inset 2px 0 #35ff6a}
+body.green .pb{background:repeating-conic-gradient(#1c6b34 0 25%,#021006 0 50%) 0 0/4px 4px}
+body.green .pb i{background:#35ff6a}
+body.green #term{background:#021006}
+.pb.wd{width:420px;max-width:60vw}
+.pb.rd i{background:#ff5555}
+.pb.sh{background:#1a1a1a}.pb.sh i{background:linear-gradient(90deg,#333,#777,#bbb,#fff)}
+.pb.gs{background:#111;border:1px solid #666}.pb.gs i{background:repeating-linear-gradient(90deg,#999 0 3px,#666 3px 6px)}
+.pb.rc{background:none;border:2px solid #e6e6e6;padding:2px;height:17px}.pb.rc i{background:#e6e6e6}
+#rf{position:fixed;inset:0;z-index:9;pointer-events:none;display:none}
+#rf.red{display:block;animation:rfl .45s steps(1) infinite}
+@keyframes rfl{0%{background:rgba(255,0,0,.38)}50%{background:rgba(255,0,0,0)}}
+#rf.wf{display:block;animation:wfl .4s ease-out forwards}
+@keyframes wfl{from{background:rgba(255,255,255,.75)}to{background:rgba(255,255,255,0)}}
+.lgx{display:inline-block;filter:drop-shadow(0 0 8px currentColor);text-shadow:0 0 10px currentColor}
+.lgx.big{font-size:1.5em}
+.shk{animation:shk .12s steps(2) infinite}
+@keyframes shk{50%{transform:translate(3px,-2px)}}
+#set{max-height:88vh;overflow:auto}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;width:min(620px,94vw);max-height:90vh;overflow:auto;background:#050a07;color:#55ff55;border:4px double #55ff55;padding:8px 18px 14px;font:22px/1.3 "VT323","Lucida Console",monospace;display:none;user-select:none}
+#help.on{display:block}
+#help h3{margin:0 0 8px;text-align:center;font-weight:400;border-bottom:1px solid #55ff55;letter-spacing:3px}
+#help .hr{display:grid;grid-template-columns:minmax(9em,38%) 1fr;gap:12px}
+#help .hr b{font-weight:400;color:#ffff55}
+#help .hn{margin-top:10px;color:#888;font-size:20px;text-align:center}
+body.res #crt,body.res #term{position:fixed;inset:auto;left:50%;top:50%;width:calc(var(--rw)*1px);height:calc(var(--rh)*1px);max-width:none;margin:0;padding:0;transform:translate(-50%,-50%) scale(var(--rs))}
+body.res #crt.shk{animation:shkr .12s steps(2) infinite}
+@keyframes shkr{0%{transform:translate(-50%,-50%) scale(var(--rs))}50%{transform:translate(calc(-50% + 3px),calc(-50% - 2px)) scale(var(--rs))}}
+</style>
+</head>
+<body>
+<div id="crt"><div id="screen"></div>
+<div id="status"><button id="en">ENTER</button><button id="bk">BREACH</button><button id="tm">TERM</button><button id="ev">EVENT</button><button id="ap">APP</button><button id="sb">SETTINGS</button><button id="hp">HELP</button></div></div>
+<div id="set"></div><div id="help"></div><div id="rf"></div>
+<div id="term"><div class="tt">PERSONAL TERMINAL</div><div class="tb"><svg></svg><div class="fl"><div class="fh">FOLDERS</div></div><div class="rt"><div class="mg"></div><div class="bd2"></div></div></div><div class="ft">UP, DOWN: select folder | LEFT, RIGHT: scroll | q: exit</div></div>
+<div class="fx"></div><div class="px"></div>
+<script>
+const $=s=>document.querySelector(s),scr=$('#screen');
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const HX=n=>[...Array(n)].map(()=>R(0,15).toString(16)).join('').toUpperCase();
+const IP=()=>[R(11,223),R(0,255),R(0,255),R(1,254)].join('.');
+const G=n=>[...Array(n)].map(()=>P([...'!@#$%^&*()_+-=[]{};:,.<>/?|~ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'])).join('');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const TC={g:'gn',y:'yl',r:'rd',c:'cy',m:'pu',b:'cy'};
+const tag=(t,c)=>Math.random()<.005?`<b class="t ${c}">${t}</b>`:`<span class="${TC[c]}">[${t.trim()}]</span>`;
+const hl=s=>esc(s)
+  .replace(/\b(denied|failed|refused|blocked|trace|alert|fatal|intrusion|rejected)\b/gi,'<span class="rd">$1</span>')
+  .replace(/\b(root|granted|bypass(?:ed)?|decrypt(?:ed)?|exploit|payload|backdoor|access|key|mainframe|firewall|admin|shell|success)\b/gi,'<span class="gn">$1</span>')
+  .replace(/\b(sshd|daemon|proxy|kernel|inject(?:ing|ed)?|spawn(?:ing)?|trojan|rootkit|quantum|neural|darknet|packet|zero-day)\b/gi,'<span class="pu">$1</span>')
+  .replace(/\b(if|else|for|while|return|int|void|char|struct|def|import|continue|async|function|class(?!=)|public|private|static|final|new|try|catch|throw|func|fn|let|const|package|namespace|SELECT|FROM|WHERE|JOIN|INSERT|INTO|VALUES|CREATE|TABLE|BEGIN|COMMIT|DELETE|UPDATE)\b/g,'<span class="pu">$1</span>')
+  .replace(/\b(0x[0-9A-F]+|\d{1,3}(?:\.\d{1,3}){3})\b/gi,'<span class="cy">$1</span>');
+const CODE=[String.raw`int breach(int sock, char *host) {
+    struct sockaddr_in addr;
+    if (connect(sock, &addr, sizeof(addr)) < 0) {
+        log_error("connection refused");
+        return -1;
+    }
+    for (int i = 0; i < 65535; i++) {
+        token = i ^ 0x5F3759DF;
+        if (try_auth(sock, token)) {
+            setuid(0);
+            execl("/bin/sh", "sh", 0);
+        }
+    }
+    return 0;
+}`,String.raw`def crack(target_hash, wordlist):
+    for word in wordlist:
+        digest = sha256(word.encode()).hexdigest()
+        if digest == target_hash:
+            print("[+] key found: " + word)
+            return word
+    return None`,String.raw`while (!root) {
+    packet = forge(proxy_chain[i++ % 7]);
+    if (firewall.inspect(packet) === "blocked") {
+        rotate_proxy();
+        continue;
+    }
+    send(packet, target);
+}`,String.raw`for ip in $(seq 1 254); do
+    if ping -c1 10.0.0.$ip &>/dev/null; then
+        nmap -sS -p- --open 10.0.0.$ip
+    fi
+done`,String.raw`void hook_syscall(void) {
+    unsigned long *table = find_sys_call_table();
+    write_cr0(read_cr0() & ~0x10000);
+    table[__NR_open] = (unsigned long)evil_open;
+    write_cr0(read_cr0() | 0x10000);
+}`,String.raw`static struct task_node *node_create(pid_t pid, int prio)
+{
+    struct task_node *n;
+
+    n = kzalloc(sizeof(*n), GFP_KERNEL);
+    if (!n)
+        return ERR_PTR(-ENOMEM);
+    n->pid = pid;
+    n->prio = prio;
+    INIT_LIST_HEAD(&n->list);
+    atomic_set(&n->refs, 1);
+    return n;
+}`,String.raw`int sock_forward(struct socket *sk, struct sk_buff *skb)
+{
+    struct iphdr *ip = ip_hdr(skb);
+    unsigned int len = skb->len - ip->ihl * 4;
+
+    if (unlikely(len > sk->mtu))
+        return -EMSGSIZE;
+    spin_lock_bh(&sk->lock);
+    skb_queue_tail(&sk->tx_queue, skb);
+    spin_unlock_bh(&sk->lock);
+    wake_up_interruptible(&sk->wait);
+    return 0;
+}`,String.raw`static long dev_ioctl(struct file *f, unsigned int cmd, unsigned long arg)
+{
+    struct dev_state *st = f->private_data;
+    int ret = 0;
+
+    mutex_lock(&st->lock);
+    switch (cmd) {
+    case DEV_RESET:
+        st->count = 0;
+        break;
+    case DEV_GETKEY:
+        if (copy_to_user((void __user *)arg, st->key, 32))
+            ret = -EFAULT;
+        break;
+    default:
+        ret = -ENOTTY;
+    }
+    mutex_unlock(&st->lock);
+    return ret;
+}`,String.raw`static irqreturn_t nic_interrupt(int irq, void *dev_id)
+{
+    struct net_device *dev = dev_id;
+    struct nic_priv *priv = netdev_priv(dev);
+    u32 status = ioread32(priv->base + REG_ISR);
+
+    if (!(status & ISR_MASK))
+        return IRQ_NONE;
+    iowrite32(status, priv->base + REG_ISR);
+    if (status & ISR_RX)
+        napi_schedule(&priv->napi);
+    if (status & ISR_TX)
+        nic_tx_clean(dev);
+    return IRQ_HANDLED;
+}`,String.raw`static unsigned int hash_key(const char *s, unsigned int mask)
+{
+    unsigned int h = 5381;
+    int c;
+
+    while ((c = *s++))
+        h = ((h << 5) + h) ^ c;
+    return h & mask;
+}
+
+static struct entry *lookup(struct table *t, const char *key)
+{
+    struct entry *e;
+
+    for (e = t->slot[hash_key(key, t->mask)]; e; e = e->next)
+        if (!strcmp(e->key, key))
+            return e;
+    return NULL;
+}`,String.raw`start:
+    mov     ax, 0x0013
+    int     0x10
+    mov     si, msg
+    mov     cx, 64
+.next:
+    lodsb
+    xor     al, 0x2A
+    mov     ah, 0x0E
+    int     0x10
+    loop    .next
+    cli
+    hlt`,String.raw`import socket, struct, hashlib
+
+def scan(host, ports):
+    found = []
+    for p in ports:
+        s = socket.socket()
+        s.settimeout(0.3)
+        if s.connect_ex((host, p)) == 0:
+            found.append(p)
+        s.close()
+    return found
+
+def checksum(data):
+    return hashlib.md5(struct.pack("!I", len(data)) + data).hexdigest()`,String.raw`#!/bin/sh
+for f in /var/log/*.log; do
+    gzip -9 "$f" && mv "$f.gz" /backup/
+done
+iptables -A INPUT -p tcp --dport 22 -j DROP
+ps aux | grep sshd | awk '{print $2}' | xargs kill -HUP`,String.raw`#!/usr/bin/perl
+use strict;
+use IO::Socket;
+my $sock = IO::Socket::INET->new(PeerAddr => $ARGV[0], PeerPort => 4433, Proto => 'tcp') or die "connect failed";
+while (my $line = <$sock>) {
+    chomp $line;
+    next unless $line =~ /^(\d+)\s+(\w+)$/;
+    print "$2 => $1\n";
+}
+close($sock);`,String.raw`CC      = gcc
+CFLAGS  = -O2 -Wall -fno-stack-protector
+OBJS    = main.o net.o crypt.o hook.o
+
+all: nightfall
+
+nightfall: $(OBJS)
+    $(CC) $(CFLAGS) -o $@ $(OBJS) -lpthread`,String.raw`10 CLS
+20 FOR I = 1 TO 255
+30 POKE 53280, I MOD 16
+40 PRINT "ACCESSING NODE "; I
+50 IF PEEK(197) = 64 THEN 30
+60 NEXT I
+70 GOTO 10`,String.raw`function crc32(buf) {
+    let c, crc = 0xFFFFFFFF;
+    for (let i = 0; i < buf.length; i++) {
+        c = (crc ^ buf[i]) & 0xFF;
+        for (let k = 0; k < 8; k++)
+            c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1;
+        crc = (crc >>> 8) ^ c;
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}`,String.raw`fn handle(stream: &mut TcpStream) -> io::Result<()> {
+    let mut buf = [0u8; 512];
+    let n = stream.read(&mut buf)?;
+    let out = xor_key(&buf[..n], 0x5A);
+    stream.write_all(&out)?;
+    Ok(())
+}`,String.raw`for host in hosts:
+    print("Connecting to " + host)
+    if not ping(host):
+        print("No reply, skipping")
+        continue
+    print("Uploading files...")
+    upload(host, "payload.bin")
+print("All done.")`,String.raw`int main(int argc, char **argv)
+{
+    printf("Scanning network...\n");
+    if (find_hosts(argv[1]) == 0) {
+        printf("No hosts found\n");
+        return 1;
+    }
+    printf("Cracking password...\n");
+    while (!try_next_password())
+        ;
+    printf("Access granted\n");
+    return 0;
+}`,
+String.raw`package net.nightfall.core;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.Socket;
+
+/**
+ * Opens a socket connection to the remote host.
+ * Every byte is masked with a rolling key.
+ */
+public class Tunnel implements AutoCloseable {
+    private final Socket sock;
+    private final byte[] key;
+
+    public Tunnel(String host, int port, byte[] key) throws IOException {
+        this.sock = new Socket(host, port);
+        this.key = key;
+    }
+
+    public void send(byte[] data) throws IOException {
+        OutputStream out = sock.getOutputStream();
+        for (int i = 0; i < data.length; i++) {
+            out.write(data[i] ^ key[i % key.length]);
+        }
+        out.flush();
+    }
+
+    @Override
+    public void close() throws IOException {
+        sock.close();
+    }
+}`,
+String.raw`public static List<String> findOpen(String host, int lo, int hi)
+{
+    List<String> open = new ArrayList<>();
+    for (int p = lo; p <= hi; p++)
+    {
+        try (Socket s = new Socket())
+        {
+            s.connect(new InetSocketAddress(host, p), 200);
+            open.add(host + ":" + p);
+        }
+        catch (IOException e)
+        {
+            // port closed or filtered
+        }
+    }
+    return open;
+}`,
+String.raw`-- dump every account with admin rights
+SELECT u.id,
+       u.username,
+       u.password_hash,
+       r.role_name
+  FROM users u
+  JOIN user_roles ur ON ur.user_id = u.id
+  JOIN roles r       ON r.id = ur.role_id
+ WHERE r.role_name IN ('admin', 'root')
+   AND u.last_login > NOW() - INTERVAL '30 days'
+ ORDER BY u.last_login DESC
+ LIMIT 100;`,
+String.raw`BEGIN;
+
+CREATE TABLE audit_log (
+    id         SERIAL PRIMARY KEY,
+    actor      VARCHAR(64) NOT NULL,
+    action     TEXT        NOT NULL,
+    created_at TIMESTAMP   DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO audit_log (actor, action)
+VALUES ('system', 'session opened'),
+       ('system', 'privileges escalated');
+
+DELETE FROM audit_log WHERE actor = 'operator';
+
+COMMIT;`,
+String.raw`package main
+
+import (
+	"fmt"
+	"net"
+	"sync"
+	"time"
+)
+
+func scan(host string, ports []int) []int {
+	var (
+		mu   sync.Mutex
+		wg   sync.WaitGroup
+		open []int
+	)
+	for _, p := range ports {
+		wg.Add(1)
+		go func(p int) {
+			defer wg.Done()
+			addr := fmt.Sprintf("%s:%d", host, p)
+			c, err := net.DialTimeout("tcp", addr, 300*time.Millisecond)
+			if err != nil {
+				return
+			}
+			c.Close()
+			mu.Lock()
+			open = append(open, p)
+			mu.Unlock()
+		}(p)
+	}
+	wg.Wait()
+	return open
+}`,
+String.raw`CC     = gcc
+CFLAGS = -O2 -Wall -fno-stack-protector
+OBJS   = main.o net.o crypt.o
+
+.PHONY: all clean
+
+all: nightfall
+
+nightfall: $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $(OBJS) -lpthread
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) nightfall`,
+String.raw`static int hide_pid(struct task_struct *task)
+{
+	struct pid *pid = get_task_pid(task, PIDTYPE_PID);
+
+	if (!pid)
+		return -ESRCH;
+	detach_pid(task, PIDTYPE_PID);
+	put_pid(pid);
+	return 0;
+}`,
+String.raw`require 'socket'
+
+class Scanner
+  attr_reader :host, :found
+
+  def initialize(host)
+    @host  = host
+    @found = []
+  end
+
+  def run(range)
+    range.each do |port|
+      begin
+        Socket.tcp(@host, port, connect_timeout: 0.3) { @found << port }
+      rescue Errno::ECONNREFUSED, Errno::ETIMEDOUT
+        next
+      end
+    end
+    @found
+  end
+end`,
+String.raw`<?php
+declare(strict_types=1);
+
+function login(PDO $db, string $user, string $pass): bool
+{
+    $stmt = $db->prepare('SELECT hash FROM users WHERE name = :name');
+    $stmt->execute(['name' => $user]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        return false;
+    }
+    return password_verify($pass, $row['hash']);
+}`,
+String.raw`using System;
+using System.Net.Sockets;
+using System.Threading.Tasks;
+
+namespace Nightfall
+{
+    public static class Probe
+    {
+        public static async Task<bool> IsOpenAsync(string host, int port)
+        {
+            using var client = new TcpClient();
+            var task = client.ConnectAsync(host, port);
+            if (await Task.WhenAny(task, Task.Delay(300)) != task)
+                return false;
+            return client.Connected;
+        }
+    }
+}`,
+String.raw`data class Target(val host: String, val port: Int)
+
+fun main(args: Array<String>) {
+    val targets = listOf(Target("10.0.0.5", 22), Target("10.0.0.9", 443))
+    targets
+        .filter { it.port < 1024 }
+        .map { it.host + ":" + it.port }
+        .forEach { println("[*] probing " + it) }
+}`,
+String.raw`import Foundation
+
+struct Packet {
+    let id: UInt32
+    var payload: Data
+
+    func checksum() -> UInt8 {
+        return payload.reduce(0) { $0 &+ $1 }
+    }
+}
+
+guard let first = queue.first else {
+    fatalError("queue empty")
+}
+print("sending packet", first.id)`,
+String.raw`local function hook(name, fn)
+  local orig = _G[name]
+  _G[name] = function(...)
+    local args = { ... }
+    if args[1] == "root" then
+      return fn(unpack(args))
+    end
+    return orig(...)
+  end
+end
+
+hook("login", function(user)
+  print("[+] intercepted " .. user)
+end)`,
+String.raw`module Crypt where
+
+import Data.Bits (xor)
+import Data.Char (chr, ord)
+
+-- repeating-key xor cipher
+cipher :: String -> String -> String
+cipher key = zipWith step (cycle key)
+  where
+    step k c = chr (xor (ord k) (ord c))
+
+main :: IO ()
+main = do
+  let msg = cipher "nightfall" "attack at dawn"
+  putStrLn msg`,
+String.raw`(defun brute (target alphabet)
+  (labels ((try (guess depth)
+             (cond ((string= guess target) guess)
+                   ((zerop depth) nil)
+                   (t (some (lambda (c)
+                              (try (concatenate 'string guess (string c))
+                                   (1- depth)))
+                            alphabet)))))
+    (try "" 6)))`,
+String.raw`defmodule Relay do
+  use GenServer
+
+  def start_link(opts), do: GenServer.start_link(__MODULE__, opts, name: __MODULE__)
+
+  def init(state), do: {:ok, state}
+
+  def handle_cast({:forward, packet}, state) do
+    :gen_tcp.send(state.socket, packet)
+    {:noreply, state}
+  end
+end`,
+String.raw`       IDENTIFICATION DIVISION.
+       PROGRAM-ID. NIGHTFALL.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-ATTEMPTS   PIC 9(4) VALUE 0.
+       01 WS-ACCESS     PIC X    VALUE 'N'.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM UNTIL WS-ACCESS = 'Y'
+               ADD 1 TO WS-ATTEMPTS
+               DISPLAY "TRYING KEY " WS-ATTEMPTS
+               IF WS-ATTEMPTS > 9000
+                   MOVE 'Y' TO WS-ACCESS
+               END-IF
+           END-PERFORM.
+           STOP RUN.`,
+String.raw`program sweep
+  implicit none
+  integer :: i, hits
+  real :: signal(64)
+
+  hits = 0
+  do i = 1, 64
+    call random_number(signal(i))
+    if (signal(i) > 0.9) then
+      hits = hits + 1
+    end if
+  end do
+  print *, 'carriers detected: ', hits
+end program sweep`,
+String.raw`program Decoder;
+var
+  i: Integer;
+  s: String;
+begin
+  s := 'GUVF VF N FRPERG';
+  for i := 1 to Length(s) do
+    if s[i] in ['A'..'Z'] then
+      s[i] := Chr((Ord(s[i]) - 65 + 13) mod 26 + 65);
+  WriteLn(s);
+end.`,
+String.raw`section .text
+global _start
+
+_start:
+    xor     rax, rax
+    mov     rdi, 1
+    lea     rsi, [rel msg]
+    mov     rdx, msg_len
+    mov     al, 1              ; sys_write
+    syscall
+
+    xor     rdi, rdi
+    mov     al, 60             ; sys_exit
+    syscall
+
+section .data
+msg:     db "access granted", 10
+msg_len: equ $ - msg`,
+String.raw`param([string]$Target = "10.0.0.1")
+
+$ports = 22, 80, 443, 3389
+foreach ($p in $ports) {
+    $tcp = New-Object System.Net.Sockets.TcpClient
+    try {
+        $tcp.Connect($Target, $p)
+        Write-Host "[+] port $p open" -ForegroundColor Green
+    }
+    catch {
+        Write-Host "[-] port $p closed" -ForegroundColor Red
+    }
+    finally {
+        $tcp.Close()
+    }
+}`,
+String.raw`@echo off
+setlocal enabledelayedexpansion
+set /a count=0
+:loop
+set /a count+=1
+echo Attempt !count! >> attempts.log
+ping -n 2 10.0.0.1 > nul
+if !count! lss 50 goto loop
+echo done.`,
+String.raw`FROM ubuntu:22.04
+RUN apt-get update \
+    && apt-get install -y nmap netcat \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/nightfall
+COPY . .
+EXPOSE 4433
+CMD ["./nightfall", "--daemon"]`,
+String.raw`services:
+  relay:
+    image: nightfall/relay:3.1
+    ports:
+      - "4433:4433"
+    environment:
+      - HOPS=7
+      - EXIT=NL
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 512M
+    restart: always`,
+String.raw`{
+  "target": "10.0.0.5",
+  "ports": [22, 80, 443],
+  "options": {
+    "stealth": true,
+    "ttl": 30,
+    "proxies": ["10.1.1.1", "10.1.1.2"]
+  }
+}`,
+String.raw`<form action="/login" method="post">
+  <label for="user">Username</label>
+  <input type="text" id="user" name="user">
+  <label for="pass">Password</label>
+  <input type="password" id="pass" name="pass">
+  <button type="submit">Sign in</button>
+</form>`,
+String.raw`.terminal {
+  background: #000;
+  color: #33ff66;
+  font-family: monospace;
+}
+
+.terminal > .line:hover {
+  background: rgba(51, 255, 102, 0.2);
+}`,
+String.raw`interface Session {
+  id: string;
+  user: string;
+  expires: number;
+}
+
+export async function revoke(id: string): Promise<void> {
+  const res = await fetch("/api/sessions/" + id, { method: "DELETE" });
+  if (!res.ok) {
+    throw new Error("revoke failed: " + res.status);
+  }
+}`,
+String.raw`use std::collections::HashMap;
+
+fn tally(words: &[&str]) -> HashMap<String, usize> {
+    let mut map = HashMap::new();
+    for w in words {
+        *map.entry(w.to_string()).or_insert(0) += 1;
+    }
+    map
+}`,
+String.raw`packets <- read.csv("capture.csv")
+suspicious <- subset(packets, size > 1500 & flags == "SYN")
+for (ip in unique(suspicious$src)) {
+  n <- nrow(suspicious[suspicious$src == ip, ])
+  cat(ip, "sent", n, "packets\n")
+}`,
+String.raw`module lfsr (
+    input  wire       clk,
+    input  wire       rst,
+    output reg  [7:0] q
+);
+    always @(posedge clk) begin
+        if (rst)
+            q <= 8'hFF;
+        else
+            q <= {q[6:0], q[7] ^ q[5] ^ q[4] ^ q[3]};
+    end
+endmodule`,
+String.raw`BEGIN { FS = " " }
+$9 == 404 { miss[$1]++ }
+END {
+  for (ip in miss)
+    if (miss[ip] > 20)
+      print ip, miss[ip]
+}`,
+String.raw`class Session:
+    """Tracks one client connection."""
+
+    def __init__(self, host, token):
+        self.host = host
+        self.token = token
+        self._open = False
+
+    @property
+    def alive(self):
+        return self._open
+
+    def connect(self):
+        # TODO: handle expired tokens
+        if not self.token:
+            raise ValueError("no token")
+        self._open = True
+        return self`,
+String.raw`const relays = [];
+
+async function connectAll(hosts) {
+  for (const h of hosts) {
+    try {
+      const sock = await dial(h, 4433);
+      relays.push(sock);
+    } catch (err) {
+      console.error("relay down:", h);
+    }
+  }
+  return relays.length;
+}`,
+String.raw`resource "aws_instance" "relay" {
+  ami           = "ami-0abcdef1234567890"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "relay-01"
+  }
+}`];
+const CMDS=['git pull --rebase origin main','make -j8 all','tail -n 50 /var/log/syslog','sudo chmod -R 750 /var/www/app',()=>'sqlmap -u '+IP()+' --dump-all --bypass-waf',()=>'ssh -i id_rsa root@'+IP(),'openssl enc -d -aes-256-cbc -in data.enc -out data.txt','./build/server --daemon --port 8080',()=>'hydra -l root -P rockyou.txt ssh://'+IP(),()=>'nmap -sS -p- --open '+IP()+'/24',()=>'cat /etc/shadow | grep root',()=>'tcpdump -i eth0 -w cap.pcap port '+R(20,9999),()=>'nc -lvnp '+R(1024,65535)];
+const OUT=[()=>'[*] connecting to '+IP()+':'+R(20,9999)+' ...',()=>'[+] handshake ok, session 0x'+HX(6),()=>'permission denied (publickey)',()=>R(3,40)+' hosts up, '+R(1,9)+' vulnerable',()=>'warning: slow response from '+IP(),()=>'[*] payload staged, '+R(2,900)+' KB',()=>'root:$6$'+HX(12).toLowerCase()+':19000:0:99999:7:::'];
+const PS='<span class="gn">root@mainframe</span>:<span class="cy">~</span># ';
+/* terminal types: F3 settings (or F4) switches them */
+const OG=[OUT[0],OUT[1],OUT[3],OUT[4],OUT[5]];
+const wu=u=>(!u||u==='root')?'operator':u;
+const call=f=>typeof f==='function'?f():f;
+const TERMS={
+linux:{name:'Linux (bash)',pm:'apt',
+  ps:(u,h)=>'<span class="gn">'+(u||'root')+'@'+(h||'mainframe')+'</span>:<span class="cy">~</span># ',
+  banner:()=>['Linux mainframe 6.'+R(1,8)+'.'+R(0,40)+'-kali'+R(1,9)+' x86_64','Last login: '+new Date().toDateString()+' from '+IP()],
+  cmds:CMDS,out:OUT,tx:{},
+  paths:['/etc/','/var/lib/','C:\\Windows\\System32\\','/home/admin/'],
+  files:['shadow','passwd','id_rsa','ntds.dit','users.db','darknet_keys.pem','mainframe.db'],
+  logs:['/var/log/auth.log','/var/log/syslog','/var/log/secure','~/.bash_history','/var/log/ids/alert.log','C:\\Windows\\System32\\winevt\\Logs\\Security.evtx']},
+cmd:{name:'Windows CMD',pm:'winget',
+  ps:u=>'C:\\Users\\'+wu(u)+'&gt;',
+  banner:()=>['Microsoft Windows [Version 10.0.'+P([19045,22631,26100])+'.'+R(1000,5000)+']','(c) Microsoft Corporation. All rights reserved.'],
+  cmds:['dir /a C:\\Windows\\System32\\config','ipconfig /all','netstat -ano | findstr LISTENING','tasklist /svc',()=>'ping -n 4 '+IP(),()=>'tracert '+IP(),'net user administrator /active:yes','type C:\\Windows\\System32\\drivers\\etc\\hosts','sc query WinDefend','wmic process list brief','whoami /priv','echo Build complete','attrib +h +s C:\\temp\\payload.bin',()=>'nslookup mainframe '+IP()],
+  out:[...OG,'Access is denied.','The system cannot find the path specified.','Request timed out.',()=>'Reply from '+IP()+': bytes=32 time='+R(5,90)+'ms TTL='+R(48,128),'The command completed successfully.',()=>'SUCCESS: The process with PID '+R(100,9999)+' has been terminated.'],
+  tx:{'less README.txt':'type README.txt','man vortex':'vortex /?','cat /etc/motd':'type C:\\Windows\\motd.txt'},
+  paths:['C:\\Windows\\System32\\config\\','C:\\Users\\Admin\\','C:\\ProgramData\\'],
+  files:['SAM','SYSTEM','ntds.dit','users.db','darknet_keys.pem','mainframe.db'],
+  logs:['C:\\Windows\\System32\\winevt\\Logs\\Security.evtx','C:\\Windows\\System32\\winevt\\Logs\\System.evtx','C:\\Windows\\System32\\winevt\\Logs\\Application.evtx','C:\\Windows\\Temp\\setup.log']},
+ps:{name:'Windows PowerShell',pm:'winget',
+  ps:u=>'PS C:\\Users\\'+wu(u)+'&gt; ',
+  banner:()=>['Windows PowerShell','Copyright (C) Microsoft Corporation. All rights reserved.','','Install the latest PowerShell for new features and improvements!'],
+  cmds:['Get-Process | Sort-Object CPU -Descending | Select -First 10','Get-NetTCPConnection -State Listen',()=>'Test-Connection '+IP()+' -Count 4',()=>'Enter-PSSession -ComputerName '+IP(),'Get-ChildItem -Recurse C:\\Secrets','Get-LocalUser | Format-Table Name,Enabled','Set-ExecutionPolicy Bypass -Scope Process','Get-Service | Where-Object Status -eq Running','Get-WmiObject Win32_BIOS','Write-Host "Build complete"',()=>'Invoke-Command -ComputerName '+IP()+' -ScriptBlock { whoami }'],
+  out:[...OG,'Access to the path is denied.',()=>'VERBOSE: Performing the operation on '+IP(),'True','The operation completed successfully.',()=>'WARNING: slow response from '+IP()],
+  tx:{'less README.txt':'Get-Content README.txt','man vortex':'Get-Help vortex','cat /etc/motd':'Get-Content C:\\Windows\\motd.txt'},
+  paths:['C:\\Windows\\System32\\config\\','C:\\Users\\Admin\\','C:\\ProgramData\\'],
+  files:['SAM','SYSTEM','ntds.dit','users.db','darknet_keys.pem','mainframe.db'],
+  logs:['C:\\Windows\\System32\\winevt\\Logs\\Security.evtx','C:\\Windows\\System32\\winevt\\Logs\\System.evtx','C:\\Windows\\System32\\winevt\\Logs\\Microsoft-Windows-PowerShell%4Operational.evtx']},
+mac:{name:'macOS (zsh)',pm:'brew',
+  ps:(u,h)=>wu(u)+'@'+(h||'mainframe')+' ~ % ',
+  banner:()=>['Last login: '+new Date().toDateString().slice(0,10)+' '+new Date().toTimeString().slice(0,8)+' on ttys00'+R(1,9)],
+  cmds:['ls -la ~/Library/Keychains','sudo dscl . -list /Users','networksetup -listallhardwareports','diskutil list','system_profiler SPHardwareDataType','sudo lsof -i -P | grep LISTEN','sw_vers','pmset -g log | tail -n 5','brew install nmap',()=>'sudo nmap -sS '+IP()+'/24',()=>'ssh -i ~/.ssh/id_rsa root@'+IP(),'say "Build complete"','sudo spctl --master-disable','defaults read /Library/Preferences/com.apple.loginwindow'],
+  out:[...OG,'Operation not permitted','sudo: 3 incorrect password attempts','Password:','zsh: permission denied: ./rootkit','Authentication failed.'],
+  tx:{},
+  paths:['/Library/Keychains/','/Users/admin/','/private/var/db/'],
+  files:['login.keychain-db','id_rsa','users.db','darknet_keys.pem','mainframe.db'],
+  logs:['/var/log/system.log','/var/log/install.log','~/.zsh_history','/private/var/log/asl/auth.log']},
+dos:{name:'MS-DOS',pm:'plain',
+  ps:()=>'C:\\&gt;',
+  banner:()=>['Starting MS-DOS...','','Microsoft(R) MS-DOS(R) Version 6.22','             (C)Copyright Microsoft Corp 1981-1994.'],
+  cmds:['dir /w','chkdsk C: /f','mem /c','scandisk','fdisk /status','edit AUTOEXEC.BAT','type CONFIG.SYS','set PATH','ver','deltree /y C:\\TEMP','attrib -r -h SECRET.DAT','copy C:\\SECRET\\*.* A:\\','echo Build complete'],
+  out:[...OG,'Access denied','Bad command or file name','Abort, Retry, Fail?','File not found','Write protect error writing drive A','Not ready reading drive A'],
+  tx:{'less README.txt':'type README.txt | more','man vortex':'help vortex','cat /etc/motd':'type C:\\MOTD.TXT'},
+  paths:['C:\\DOS\\','C:\\SECRET\\','C:\\'],
+  files:['PASSWD.DAT','USERS.DB','CONFIG.SYS','AUTOEXEC.BAT','MAINFRAM.DB'],
+  logs:['C:\\DOS\\LOG.TXT','C:\\AUTOEXEC.BAT','C:\\SECRET\\ACCESS.LOG','C:\\WINDOWS\\SYSTEM.INI']},
+bios:{name:'BIOS (UEFI shell)',pm:'plain',
+  ps:()=>'Shell&gt; ',
+  banner:()=>['UEFI Interactive Shell v2.2','EDK II','UEFI v2.70 ('+P(['American Megatrends','Phoenix Technologies','Insyde Software'])+', 0x'+HX(8)+')','Mapping table','      FS0: Alias(s):HD0a65535a1:;BLK1:','          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)/HD(1,GPT,'+HX(8)+'-'+HX(4)+'-'+HX(4)+')','     BLK0: Alias(s):','          PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)','Press ESC in 1 seconds to skip startup.nsh or any other key to continue.'],
+  cmds:['map -r','fs0:','ls','dmpstore -all','memmap','pci','drivers','devices','ver','bcfg boot dump','smbiosview -t 1','dh -b','hexdump fs0:\\EFI\\BOOT\\BOOTX64.EFI','load fs0:\\EFI\\tools\\rootkit.efi','echo Build complete'],
+  out:[...OG,'Shell: Command not found','Access Denied','map: Mapping table updated','Press ENTER to continue','Image Load Failed - Security Violation'],
+  tx:{'less README.txt':'type README.txt','man vortex':'help vortex','cat /etc/motd':'type fs0:\\motd.txt'},
+  paths:['fs0:\\EFI\\','fs0:\\EFI\\BOOT\\','fs1:\\'],
+  files:['BOOTX64.EFI','grubx64.efi','nvram.bin','keys.pem','mainframe.db'],
+  logs:['fs0:\\EFI\\LOG\\boot.log','fs0:\\EFI\\LOG\\audit.log','fs1:\\SECURE\\access.log']}
+};
+const TORDER=['linux','cmd','ps','mac','dos','bios'];
+const TERM=()=>TERMS[SET.term]||TERMS.linux;
+function switchTerm(){
+  const T=TERM();ps=T.ps();
+  if(state!=='ready'||busy||pause||modal||game)return;
+  queue.length=0;src.length=0;quiet=false;lastEnter=false;mode='cmd';
+  scr.innerHTML='';
+  T.banner().forEach(l=>print(esc(l)));print();newPrompt();
+}
+let ps=PS,pause=false,quiet=false;
+const toks=l=>l.split(/( {2,}|\t+)/).flatMap(x=>/^( {2,}|\t+)$/.test(x)?[x]:[...x]);
+const TXT=[
+()=>['specter /?',`SPECTER {target | @filelist | *}
+    [/PORT:number] [/TTL:seconds] [/V] [/STEALTH] [payload]
+
+  target          Identifies the host to contact.
+  @filelist       A file containing a list of hostnames,
+                  one per line.
+  *               Send payload to every host on the subnet.
+  /PORT:number    Port to connect to (default is 4433).
+  /TTL:seconds    Time to wait before dropping the session.
+  /V              Display information about actions performed.
+  /STEALTH        Hide the process from the task list.
+  payload         Payload to send. If none specified, prompts
+                  for it or reads from stdin.
+`],
+()=>['man vortex',`VORTEX(1)                 User Commands                 VORTEX(1)
+
+NAME
+       vortex - route traffic through a chain of relays
+
+SYNOPSIS
+       vortex [-hops N] [-exit COUNTRY] host
+
+DESCRIPTION
+       vortex builds an encrypted circuit through N relays
+       and forwards the connection to host. The circuit is
+       torn down when the session ends.
+`]];
+const APPS=[['CyClops','2.0.5v2.1','./cyclops --start'],['Graves OS','ver-34-1-EF','GravesOS_ver-34-1-EF.exe'],['CYBER/OS','3.3','boot cyberos'],['NEXUS-9','build 7731','./nexus9 --shell'],['Wraith Shell','v0.9.4-beta','wraith'],['H4VEN','r12.3','./h4ven.sh'],['Mantis','5.0 ultra','mantis --console'],['Ghostline','v7.2.1','ghostline start'],['Vortex OS','rev.EF-34','vortex.exe /boot'],['OBSIDIAN','12.0.1c','./obsidian -i'],['DEADBOLT','2.2.0','./deadbolt --arm'],['Phantom Kernel','pk-9.1.0','phantom --init']];
+/* apps are launched with shift+number: ! @ # $ % ^ & * ( ) _ +  (matched by physical key so any layout works) */
+const APPK={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Digit5:4,Digit6:5,Digit7:6,Digit8:7,Digit9:8,Digit0:9,Minus:10,Equal:11};
+let appI=0;
+const USERS=['genghis_khan','n0va','acid_burn','z3r0c00l','operator','nikto'],HOSTS=['cyberspace','mainframe','gibson','nexus','vault'];
+const WEL=[(n,v,u,ip)=>['Welcome to '+n+' @'+u+' ['+ip+']','','Type help for commands.','Try "circ", "feed", and "shutdown" to exit.','','You can make your own programs in "/bin"','Try "less bin/README.txt"'],
+(n,v,u,ip)=>[n+' '+v+' - authorized users only','Session opened for '+u+' from '+ip,'','Last login: '+new Date().toDateString(),'Type "menu" to list available tools.'],
+(n,v,u,ip)=>['Initializing '+n+'...','Loading modules ........ done','Checking integrity ..... 0x'+HX(4)+' ok','Link established with '+ip,'','Ready.']];
+const sprite=()=>{let h='<div class="spr">';for(let y=0;y<8;y++){const r=[...Array(4)].map(()=>Math.random()<.55);[...r,...r.slice().reverse()].forEach(o=>h+=o?'<u class="on"></u>':'<u></u>')}return h+'</div>'};
+const ctr=(t,w)=>(' '.repeat((w-t.length)/2|0)+t).padEnd(w);
+const LOGO=[
+(n,v)=>'<div class="lgw"><div class="lg">'+esc(n.toUpperCase())+'<br>'+esc(v)+'</div><div class="lgs"></div></div>',
+(n,v)=>'<div style="display:flex;gap:14px;align-items:center">'+sprite()+'<div>'+esc(n.toUpperCase())+'<br>'+esc(v)+'</div></div>',
+(n,v)=>{const t=n.toUpperCase().split('').join(' '),w=Math.max(t.length,v.length)+4,b='+'+'-'.repeat(w)+'+';return esc([b,'|'+ctr(t,w)+'|#','|'+ctr(v,w)+'|#',b+'#',' '+'#'.repeat(w+2)].join('\n'))},
+(n,v)=>{const t=n.toUpperCase(),w=Math.max(t.length,v.length)+8;return esc(['/'+'='.repeat(w)+'\\','|'+ctr(t,w)+'|','|'+ctr(v,w)+'|','\\'+'='.repeat(w)+'/'].join('\n'))}];
+async function launch(a){
+  const [n,v]=a;pause=true;if(cur)cur.remove();
+  const u=P(USERS),h=P(HOSTS),ip=IP();
+  print();print('<div class="'+P(['','gn','cy','yl'])+'">'+P(LOGO)(n,v)+'</div>');print();await sleep(300);
+  for(const l of P(WEL)(n,v,u,ip)){print(esc(l));await sleep(R(60,160))}
+  ps=TERM().ps(u,h);
+  print();pause=false;newPrompt();
+}
+function refill(){
+  const cmd=c=>src.push({m:'cmd'},...c,{q:1},'\n');
+  const pool=CODE.filter(x=>SET.lang[langOf(x)]),bag=[];
+  if(pool.length)bag.push('c','c','c','c');if(SET.cmds)bag.push('m','m','m');if(SET.docs)bag.push('d','d');
+  const k=bag.length?P(bag):'c';
+  if(k==='c'){src.push({m:'list'});P(pool.length?pool:CODE).split('\n').forEach(l=>src.push(...toks(l),'\n'))}
+  else if(k==='m'){src.push({m:'cmd'});for(let i=R(2,4);i>0;i--)src.push(...call(P(TERM().cmds)),'\n')}
+  else{const [c,t]=P(TXT)();cmd(TERM().tx[c]||c);src.push({m:'txt'});t.split('\n').forEach(l=>src.push(...toks(l),'\n'))}
+}
+/* launch an app on demand: type its command, then boot it */
+async function appRun(a){
+  if(state!=='ready'||busy||modal||termOn||game||setOn||pause)return;
+  busy=true;queue.length=0;src.length=0;quiet=false;lastEnter=false;
+  if(mode!=='cmd')setMode('cmd');else if(line){endLine();newPrompt()}
+  for(const c of a[2]){addCh(c);await sleep(35)}
+  addCh({q:1});addCh('\n');
+  try{await launch(a)}catch(e){console.error(e)}
+  busy=false;
+}
+function output(){for(let i=R(1,3);i>0;i--)print(hl(call(P(TERM().out))))}
+const NAMES=['legacy','shades_classic','shades_grey','rect','zero_day','ghost_protocol','quantum_bypass','neural_crack','darknet_relay','kernel_inject'];
+let setOn=false,game=null,src=[],line='',pos=0,cs='b',spd=1,ind=0,cur,inEl,fast=false,state='boot',busy=false,modal=false,lastEnter=false,hacks=0,queue=[],taps=0,next=R(6,14),amb=false,mode='cmd',ln=0;
+
+function print(h='',above=false){
+  if(mode==='list'&&!above)h='<span class="cy">'+(ln+=100)+'</span>'+'  '+h;
+  const d=document.createElement('div');d.innerHTML=h||'&nbsp;';
+  above?scr.insertBefore(d,cur):scr.appendChild(d);
+  while(scr.children.length>150)scr.firstChild.remove();
+  return d;
+}
+const st=()=>{};
+function newPrompt(){
+  line='';pos=0;cur=print((mode==='cmd'?ps:'')+'<span class="in"></span>');inEl=cur.querySelector('.in');cs=P(['b','b','u','l']);render();
+}
+const zz=ms=>sleep(ms*spd);
+function render(on=true){
+  const a=line.slice(0,pos),ch=line[pos]||'\u00a0';
+  const h=mode==='txt'?esc:hl;inEl.innerHTML=on?h(a)+'<i class="cs '+cs+'">'+esc(ch)+'</i>'+h(line.slice(pos+1)):h(line);
+}
+const endLine=()=>render(false);
+function setMode(m){mode=m;if(m==='list')ln=R(10,30)*1000;if(cur)cur.remove();newPrompt()}
+function addCh(c){
+  if(typeof c==='object'){if(c.q)return quiet=true;if(c.app)return launch(c.app);return setMode(c.m)}
+  if(c==='\n'){endLine();if(mode==='cmd'&&!quiet&&Math.random()<.55)output();quiet=false;return newPrompt()}
+  line+=c;pos=line.length;render();
+}
+setInterval(()=>{if(busy||modal||setOn||pause)return;for(let n=queue.length>24?2:1;n>0&&queue.length&&!pause;n--)addCh(queue.shift())},45);
+
+async function boot(){
+  const w=ms=>sleep(fast?0:ms);
+  print(tag(' MAINFRAME-'+R(100,999)+' BIOS v'+R(1,4)+'.'+R(10,99)+' ','b'));print();
+  const items=['Memory test: '+R(4,64)*1024+'K','Primary master: '+P(['WDC WD800BB','ST380011A','QUANTUM FIREBALL']),'Loading kernel modules','Mounting filesystems','Starting network services','Initializing crypto subsystem','Checking disk integrity','Starting session daemon','Starting login shell'];
+  for(const s of items){print((Math.random()<.8?tag(' OK ','g'):tag(' WARN ','y'))+' '+hl(s));await w(R(120,380))}
+  await w(600);scr.innerHTML='';
+  ps=TERM().ps();TERM().banner().forEach(l=>print(esc(l)));print();
+  state='ready';newPrompt();st();
+}
+
+function press(isEnter){
+  if(state==='boot'){fast=true;return}
+  if(busy||pause)return;
+  if(isEnter){
+    while(queue.length&&!pause)addCh(queue.shift());
+    endLine();
+    if(lastEnter){lastEnter=false;run();return}
+    lastEnter=true;newPrompt();
+  }else{
+    lastEnter=false;
+    if(queue.length<60)for(let i=R(3,8);i>0;i--){if(!src.length)refill();queue.push(src.shift())}
+    if(++taps>=next){taps=0;next=R(6,14);if(SET.amb&&Math.random()<.125)ambient(AMB_ROOT)}
+    if(SET.amb&&Math.random()<.005)ambient(P(AMB_RARE))
+  }
+}
+addEventListener('keydown',e=>{
+  if(anyKey){e.preventDefault();if(!/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)){const f=anyKey;anyKey=null;f()}return}
+  if(e.key==='F1'){e.preventDefault();if(!setOn&&!game&&!modal&&!termOn)showHelp();return}
+  if(e.key==='F2'){e.preventDefault();SET.fx=!SET.fx;applySet();drawSet();return}
+  if(e.key==='F3'){e.preventDefault();setOn?closeSet():openSet();return}
+  if(e.key==='F4'){e.preventDefault();cycleTerm(1);return}
+  if(setOn){e.preventDefault();setKey(e.key);return}
+  if(e.key==='CapsLock'){if(!e.repeat)capsTap();return}
+  if(game){e.preventDefault();if(!e.repeat&&!/^(Shift|Control|Alt|Meta)$/.test(e.key))game(e.key);return}
+  if(termOn){if(!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();termKey(e.key)}return}
+  if(modal||e.ctrlKey||e.metaKey||e.altKey||/^(Shift|Control|Alt|Meta|CapsLock|F\d+)$/.test(e.key))return;
+  if(e.key==='Backspace'){e.preventDefault();const n=Date.now();if(!e.repeat&&n-bt<450){bt=0;if(state==='ready'&&!busy&&!pause)openTerm(R(0,9));return}bt=n;press(false);return}
+  if(e.shiftKey&&Object.prototype.hasOwnProperty.call(APPK,e.code)){e.preventDefault();if(!e.repeat&&state==='ready')appRun(APPS[APPK[e.code]]);return}
+  if(Object.prototype.hasOwnProperty.call(EVK,e.key)){e.preventDefault();if(!e.repeat&&state==='ready')evt(EVK[e.key]);return}
+  e.preventDefault();press(e.key==='Enter');
+});
+addEventListener('pointerdown',e=>{if(anyKey){const f=anyKey;anyKey=null;f();return}if(setOn)return;if(game){if(!e.target.closest('button'))game('');return}if(!modal&&!e.target.closest('button'))press(false)});
+$('#en').onclick=()=>{if(!modal)press(true)};
+$('#bk').onclick=()=>breach();
+$('#sb').onclick=()=>openSet();
+$('#hp').onclick=()=>showHelp();
+$('#tm').onclick=()=>{if(state==='ready'&&!busy&&!modal&&!pause)openTerm(R(0,9))};
+$('#ev').onclick=()=>evt(P(Object.values(EVK)));
+$('#ap').onclick=()=>appRun(APPS[appI++%APPS.length]);
+
+/* progress bars: ascii or pixel-dither, like old terminal tools */
+async function bar(name,T,above,lbl){
+  const style=P(['asc','lg','wh','gy','gn','sq','pu','sh','gs','rc']),tot=R(100,400),eta=P(['nulls','NaN','undefined','??:??']);
+  print('<span class="pu">'+(lbl||'Preset: '+name)+'</span>',above);
+  const d=print('',above),t0=Date.now();let p=0;
+  const draw=()=>{
+    const c=Math.floor(tot*p/100),info=p+'% | ETA: '+eta+' | '+c+'/'+tot;
+    if(style==='asc'){const f=Math.floor(32*p/100);d.innerHTML='progress ['+'='.repeat(f)+'-'.repeat(32-f)+'] '+info}
+    else if(style==='lg'){const f=Math.floor(30*p/100);d.innerHTML='['+'#'.repeat(f)+'.'.repeat(30-f)+'] '+info}
+    else d.innerHTML='<span class="pb '+(style==='wh'?'':style)+'"><i style="width:'+p+'%"></i></span>'+info;
+  };
+  draw();
+  const k=P([.5,1,1,2]);
+  while(p<100){const el=Date.now()-t0;p=el>=T?100:Math.max(p,Math.min(99,Math.floor(Math.pow(el/T,k)*100+R(-3,3))));draw();await sleep(Math.random()<.04?R(300,900):70)}
+}
+const bars=T=>Promise.all([bar(P(NAMES),T),bar(P(NAMES),T*.85),bar(P(NAMES),T*.7)]);
+async function dump(T){
+  const t0=Date.now();print(tag(' EXTRACT ','y')+' '+hl(IP()));
+  while(Date.now()-t0<T){
+    const T=TERM(),f=P(T.paths)+P(T.files);
+    print(Math.random()<.12?tag(' DENIED ','r')+' '+hl('access denied '+f+' - retrying with spoofed token'):hl(f+' ... '+R(1,9999)+' KB')+' '+tag(' OK ','g'));
+    await zz(R(15,50));
+  }
+}
+async function mem(T){
+  const t0=Date.now();
+  while(Date.now()-t0<T){print('<span class="cy">0x'+HX(4)+'</span> '+esc(G(14))+'   <span class="cy">0x'+HX(4)+'</span> '+esc(G(14)));await zz(40)}
+}
+async function crack(T){
+  const d=print(),t0=Date.now();
+  while(Date.now()-t0<T){d.innerHTML='<span class="pu">trying</span> '+esc(G(14));await zz(30)}
+  d.innerHTML=tag(' FOUND ','g')+' '+hl('admin key: ')+'*'.repeat(R(8,12));
+}
+async function scan(T){
+  const t0=Date.now();
+  while(Date.now()-t0<T){
+    const o=Math.random()<.6;
+    print(tag(o?' OPEN ':' DENIED ',o?'g':'r')+' '+R(1,65535)+'/tcp  <span class="pu">'+P(['sshd','httpd','smbd','mysqld','rdp','ftpd','telnetd'])+'</span>  '+hl(IP()));
+    await zz(R(40,160));
+  }
+}
+async function build(T){
+  const t0=Date.now();
+  while(Date.now()-t0<T){
+    const p=Math.min(99,Math.floor((Date.now()-t0)/T*100));
+    print('<span class="gn">['+String(p).padStart(3)+'%]</span> Building C object '+hl(P(['kernel','crypto','net/tcp','drivers/usb','mm/slab','fs/ext4','auth','exploit'])+'/'+P(['core','util','hook','payload','main'])+'_'+R(1,99)+'.c.o'));
+    await zz(R(30,220));
+  }
+  print('<span class="gn">[100%]</span> Linked target <span class="pu">rootkit.ko</span>');
+}
+async function route(T){
+  const t0=Date.now();print('traceroute to '+hl(IP())+', 30 hops max');
+  for(let h=1;Date.now()-t0<T;h++){print(String(h).padStart(2)+'  '+(Math.random()<.15?'* * * request timed out':hl(IP())+'  '+R(1,300)+'.'+R(0,9)+' ms'));await zz(R(150,600))}
+}
+async function spin(T){
+  const d=print(),t0=Date.now(),w=P(['Injecting payload','Brute-forcing handshake','Decrypting vault','Patching kernel','Spoofing MAC address']);let i=0;
+  while(Date.now()-t0<T){d.innerHTML='<span class="cy">'+'|/-\\'[i++%4]+'</span> '+w+'... '+Math.min(99,Math.floor((Date.now()-t0)/T*100))+'%';await zz(90)}
+  d.innerHTML=tag(' OK ','g')+' '+w+' complete';
+}
+async function hashes(T){
+  const t0=Date.now();
+  while(Date.now()-t0<T){
+    print(hl(P(['admin','root','svc_backup','j.smith','dba'])+':'+HX(32).toLowerCase())+' '+(Math.random()<.08?tag(' CRACKED ','g'):'<span class="pu">'+R(1,99)+' MH/s</span>'));
+    await zz(R(20,80));
+  }
+}
+/* more processes that end in a text box */
+async function uplink(T){
+  const t0=Date.now(),sat=P(['KH-','NROL-','ORB-','GHOST-'])+R(10,99);
+  print(tag(' SAT ','c')+' '+hl('acquiring satellite '+sat+' - aligning dish'));
+  while(Date.now()-t0<T){
+    print('az '+R(0,359)+'.'+R(0,9)+'  el '+R(5,85)+'.'+R(0,9)+'  signal <span class="cy">'+R(-120,-60)+' dBm</span>  '+P(['searching','drifting','tracking','correcting']));
+    await zz(R(80,260));
+  }
+  print(box('cy','UPLINK LOCKED',sat+' - '+R(2,90)+' Mbps'));await zz(500);
+}
+async function vault(T){
+  const n=R(4,6),id='VAULT-'+R(100,999),pad=v=>String(v).padStart(2,'0');
+  print(tag(' VAULT ','y')+' '+hl('decrypting '+id+' - '+n+' tumblers'));
+  for(let i=1;i<=n;i++){
+    const d=print(),t0=Date.now(),v=R(0,99);
+    while(Date.now()-t0<T/n){d.innerHTML='tumbler '+i+'/'+n+'  <span class="pu">['+pad(R(0,99))+']</span>';await zz(50)}
+    d.innerHTML='tumbler '+i+'/'+n+'  <span class="gn">['+pad(v)+']</span> '+tag(' LOCK ','g');
+  }
+  print(box('yl','VAULT OPENED',id+' - '+R(2,900)+' files'));await zz(500);
+}
+async function exfil(T){
+  const t0=Date.now(),dest=IP();let mb=0;
+  print(tag(' XFER ','m')+' '+hl('exfiltrating to '+dest+' via proxy'));
+  while(Date.now()-t0<T){
+    mb+=R(3,40);
+    print(hl(P(['users.db','ledger.csv','mail.pst','vault.kdbx','id_rsa','payroll.xls','schematics.zip'])+'  '+R(1,9999)+' KB')+'  <span class="pu">'+R(2,90)+' MB/s</span>');
+    await zz(R(40,140));
+  }
+  print(box('gn','TRANSFER COMPLETE',mb+' MB sent to '+dest));await zz(500);
+}
+async function ice(T){
+  const t0=Date.now(),nm=P(DEFN);
+  print(tag(' ICE ','r')+' '+hl('counter-intrusion '+nm+' engaged'));
+  while(Date.now()-t0<T){
+    print(Math.random()<.35?tag(' BLOCKED ','r')+' '+hl('counter-trace from '+IP()+' - rerouting'):tag(' EVADE ','g')+' '+hl('trace '+HX(4)+' dodged, hop '+R(1,30)));
+    await zz(R(80,260));
+  }
+  print(box('rd','ICE NEUTRALIZED',nm+' - threat level 0'));await zz(500);
+}
+async function wipe(T){
+  const t0=Date.now();let n=0;
+  print(tag(' WIPE ','y')+' '+hl('scrubbing audit trail'));
+  while(Date.now()-t0<T){
+    n++;print(hl(P(TERM().logs)+'  '+R(1,9999)+' entries zeroed'));
+    await zz(R(60,200));
+  }
+  print(box('pu','TRACKS ERASED',n+' logs scrubbed'));await zz(500);
+}
+const jobs=[bars,bars,dump,mem,crack,scan,build,route,spin,hashes,uplink,vault,exfil,ice,wipe];
+
+/* ambient messages while typing */
+/* typing-time tags: ROOT: about 1 in 8 of the 6-14 key cadence (~1.25% of presses);
+   DENIED / PROC / WARN now appear on only 0.5% of key presses */
+const AMB_ROOT=()=>tag(' ROOT ','g')+' '+hl('key accepted - shell granted');
+const AMB_RARE=[
+  ()=>tag(' DENIED ','r')+' '+hl('access refused: '+IP()+' firewall rule 0x'+HX(4)),
+  ()=>tag(' PROC ','m')+' '+hl('spawning daemon neural_proxy pid '+R(100,9999)),
+  ()=>tag(' PROC ','m')+' '+hl('kernel inject 0x'+HX(8)+' @ '+IP()),
+  ()=>tag(' WARN ','y')+' '+hl('trace detected, rerouting proxy chain')
+];
+function ambient(f){
+  if(amb)return;amb=true;
+  print(f(),true);
+  amb=false;
+}
+
+/* personal terminal window (digits 1-0) */
+const term=$('#term'),tF=term.querySelector('.fl'),tM=term.querySelector('.mg'),tB=term.querySelector('.bd2'),tS=term.querySelector('svg');
+const TF=['PERSONAL','SHARED','UTILITY','ARCHIVE'];
+const TH=['This is a shared message','Welcome back, operator.','Reminder: the trace never sleeps.','New dead drop at 0x'+HX(6),'Your clearance level was updated.','3 unread transmissions from darknet_relay','Rotate your keys before the next sync.','Nobody has logged in for '+R(2,9)+' days.','Backup completed: '+R(2,900)+' MB','End of message.'];
+const TL=['The shared folder is for something. Nobody remembers what.','This string is long-winded on purpose so that wrapping and scrolling can be tested.','Lorem ipsum dolor sit amet, consectetur adipiscing elit.','Vivamus posuere libero at nulla dignissim porta.','Etiam quam nibh, tempor et lectus id, viverra fringilla augue.','Sed sed laoreet erat; etiam tempor eget felis eget porta.','Aenean purus arcu, venenatis et cursus sed, ornare nec tortor.','Access logs show three failed handshakes from the darknet relay.','Rotate the quantum keys before the next sync window.','The rootkit is dormant. Do not wake it up.','Packet loss on the proxy chain is holding at ninety percent.','Remember: the firewall always notices the third attempt.'];
+let termOn=false,tSel=0;
+TF.forEach((n,i)=>{const d=document.createElement('div');d.className='fo';d.textContent=n;d.onclick=()=>tPick(i);tF.appendChild(d)});
+const mkBody=()=>[...Array(R(5,8))].map(()=>'<div class="p">'+esc([...Array(R(2,4))].map(()=>P(TL)).join(' '))+'</div>').join('');
+function tLine(){
+  const m=tM.getBoundingClientRect(),f=tF.children[tSel+1].getBoundingClientRect(),o=tS.getBoundingClientRect();
+  const x1=f.right-o.left,y1=f.top+f.height/2-o.top,x2=m.left-o.left,y2=m.top+m.height/2-o.top,xm=(x1+x2)/2;
+  tS.innerHTML='<polyline fill="none" stroke="#5dffb0" stroke-width="1" points="'+[x1,y1,xm,y1,xm,y2,x2,y2].join(' ')+'"/>';
+}
+function tPick(i,head){
+  tSel=(i+TF.length)%TF.length;
+  [...tF.children].slice(1).forEach((d,k)=>d.classList.toggle('sel',k===tSel));
+  tM.textContent=head||P(TH);tB.innerHTML=mkBody();tB.scrollTop=0;tLine();
+}
+function openTerm(n){termOn=modal=true;term.classList.add('on');const i=(n+9)%10;tPick(i%4,TH[i])}
+function closeTerm(){termOn=modal=false;term.classList.remove('on')}
+function termKey(k){
+  if(k==='q'||k==='Q'||k==='Escape')closeTerm();
+  else if(k==='ArrowUp')tPick(tSel-1);
+  else if(k==='ArrowDown')tPick(tSel+1);
+  else if(k==='ArrowLeft')tB.scrollTop-=55;
+  else if(k==='ArrowRight')tB.scrollTop+=55;
+}
+tB.addEventListener('wheel',e=>{tB.scrollTop+=e.deltaY});
+term.querySelector('.ft').onclick=closeTerm;
+addEventListener('resize',()=>termOn&&tLine());
+
+/* event messages: printed inline like an old terminal, then wait for a key */
+let anyKey=null;
+function waitKey(){return new Promise(res=>{print('Press any key to continue . . .');modal=true;anyKey=()=>{modal=false;res()}})}
+async function ev(){
+  const [t,m,c]=P([['FIREWALL BREACHED','Perimeter defenses down. Moving laterally...','cy'],['TRACE DETECTED','Rerouting through '+R(3,9)+' proxies...','rd'],['QUANTUM ENCRYPTION CRACKED','AES-4096 key: '+HX(16),'cy'],['ROOT ACCESS GRANTED','Welcome to the mainframe.','gn'],['ROOTKIT DEPLOYED','Backdoor listening on port '+R(1024,65535)+'.','pu']]);
+  print();print(box(c,t,m));await waitKey();
+}
+
+async function run(){
+  busy=true;queue.length=0;src.length=0;if(mode!=='cmd')setMode('cmd');const r0=Math.random(),T=r0<.2?R(3000,5000):r0<.75?R(6000,12000):R(14000,26000),t00=Date.now();
+  for(const c of P(['hack.exe --target ','exploit --host ','breach -t '])+IP()){addCh(c);await sleep(45)}
+  endLine();
+  const n=T>13000?R(2,4):T>6000?R(1,3):1;let last;
+  for(let i=0;i<n;i++){let j;do j=P(jobs);while(j===last);last=j;spd=P([.9,1.2,1.6,2.2]);ind=P([0,0,2,4,6,10]);await j(T/n*R(70,130)/100)}
+  ind=0;print(tag(' DONE ','g')+' '+hl(P(['Root access acquired','Trojan payload delivered','Data exfiltrated: '+R(2,900)+' MB','Backdoor planted','Mainframe owned']))+' ('+((Date.now()-t00)/1000).toFixed(1)+'s)');
+  hacks++;st();await sleep(500);
+  if(Math.random()<.15)await ev();
+  print();busy=false;newPrompt();
+}
+/* settings (F3) */
+const LANGS=[['c','C / C++ / kernel'],['py','Python'],['js','JavaScript / TypeScript'],['oop','Java / C# / Kotlin / PHP / Ruby / Swift'],['sys','Go / Rust'],['sh','Shell / Perl / PowerShell / Make'],['sql','SQL'],['web','HTML / CSS / JSON / YAML / Docker'],['misc','Assembly / legacy / other']];
+const DEFLANG=Object.fromEntries(LANGS.map(([k])=>[k,true]));
+const langOf=x=>/^(--|BEGIN;)/.test(x)?'sql':/^(FROM |services:|\{|<form|\.terminal|resource ")/.test(x)?'web':/^(#!\/|CC\s*=|BEGIN \{|for ip in|param\(|@echo)/.test(x)?'sh':/^(import socket|def |for host in hosts|class Session)/.test(x)?'py':/^(function crc32|interface |const relays|while \(!root\))/.test(x)?'js':/^(fn |package main|use std)/.test(x)?'sys':/^(package net|public static|require 'socket'|<\?php|using System|data class|import Foundation)/.test(x)?'oop':/^(int |static |void )/.test(x)?'c':'misc';
+const RES=[['auto','Auto (fit window)',0,0],['640x480','640 x 480',640,480],['800x600','800 x 600',800,600],['1024x768','1024 x 768',1024,768],['1280x720','1280 x 720 (HD)',1280,720],['1366x768','1366 x 768',1366,768],['1600x900','1600 x 900',1600,900],['1920x1080','1920 x 1080 (Full HD)',1920,1080]];
+const SET={term:'linux',res:'auto',fs:24,cmds:true,docs:false,amb:false,lang:{...DEFLANG},green:false,fx:true,pix:true,glare:false,bend:50},setEl=$('#set'),helpEl=$('#help');let setSel=0,curTerm=null;
+const getV=k=>k.startsWith('l:')?SET.lang[k.slice(2)]:SET[k];
+function applyRes(){
+  const r=RES.find(x=>x[0]===SET.res)||RES[0],b=document.body.classList,st=document.documentElement.style;
+  if(!r[2]){b.remove('res');return}
+  st.setProperty('--rw',r[2]);st.setProperty('--rh',r[3]);st.setProperty('--rs',Math.min(innerWidth/r[2],innerHeight/r[3]));b.add('res');
+}
+addEventListener('resize',applyRes);
+function cycleRes(d){const i=RES.findIndex(x=>x[0]===SET.res);SET.res=RES[(i+d+RES.length)%RES.length][0];applySet();if(setOn)drawSet()}
+const CTRL=[['Any key / tap','type code'],['Enter','flush the line (twice: run a job)'],['Backspace x2','personal terminal'],['1-9, 0, -, =','pop-up events'],['Shift + 1-9, 0, -, =','launch an app'],['Caps Lock x2','defense breach (mash keys)'],['F1','this help'],['F2','screen effects on/off'],['F3','settings: resolution, code types'],['F4','next terminal type'],['Esc / q','close menus']];
+function showHelp(){
+  helpEl.innerHTML='<h3>CONTROLS</h3>'+CTRL.map(([k,v])=>'<div class="hr"><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>').join('')+'<div class="hn">press any key or click to continue</div>';
+  helpEl.classList.add('on');anyKey=()=>helpEl.classList.remove('on');
+}
+const RNG={bend:[0,100,10],fs:[14,48,2]};
+const ROWS=[['term','Terminal type'],['res','Resolution'],['fs','Font size'],['cmds','Show terminal commands'],['docs','Show help / man pages'],['amb','Status tags while typing'],...LANGS.map(([k,l])=>['l:'+k,'Code: '+l]),['green','Pure green text'],['fx','Screen effects'],['pix','  Pixelation (scanlines, RGB grid)'],['glare','  Glare (shine, roll bar, noise)'],['bend','  Screen bend']];
+function applySet(){
+  const b=document.body.classList;
+  b.toggle('green',SET.green);b.toggle('nofx',!SET.fx);b.toggle('nopix',!SET.pix);b.toggle('noglare',!SET.glare);
+  TORDER.forEach(t=>b.toggle('tt-'+t,t===SET.term));
+  document.documentElement.style.setProperty('--b',SET.bend);
+  document.documentElement.style.setProperty('--fs',SET.fs+'px');applyRes();
+  try{localStorage.setItem('ht2',JSON.stringify(SET))}catch(e){}
+  if(SET.term!==curTerm){const first=curTerm===null;curTerm=SET.term;if(first)ps=TERM().ps();else switchTerm()}
+}
+function drawSet(){
+  const y0=setEl.scrollTop;
+  setEl.innerHTML='<h3>SETTINGS</h3>'+ROWS.map(([k,l],i)=>'<div class="sr'+(i===setSel?' sel':'')+(['pix','glare','bend'].includes(k)&&!SET.fx?' dim':'')+'" data-i="'+i+'">'+(RNG[k]?l+'  <input type="range" data-k="'+k+'" min="'+RNG[k][0]+'" max="'+RNG[k][1]+'" value="'+SET[k]+'"> <span id="v-'+k+'">'+SET[k]+(k==='fs'?' px':'')+'</span>':k==='term'?l+'  &lt; '+esc(TERM().name)+' &gt;':k==='res'?l+'  &lt; '+esc((RES.find(x=>x[0]===SET.res)||RES[0])[1])+' &gt;':'['+(getV(k)?'x':' ')+'] '+l)+'</div>').join('')+'<div class="hn">UP/DOWN select | SPACE toggle | LEFT/RIGHT change | F4 next terminal | F1 help | F3 close</div>';
+  setEl.scrollTop=y0;{const sl=setEl.querySelector('.sel');if(sl)sl.scrollIntoView({block:'nearest'})}
+  setEl.querySelectorAll('input').forEach(r=>r.oninput=()=>{SET[r.dataset.k]=+r.value;applySet();$('#v-'+r.dataset.k).textContent=r.value+(r.dataset.k==='fs'?' px':'')});
+}
+function cycleTerm(d){const i=TORDER.indexOf(SET.term);SET.term=TORDER[(i+d+TORDER.length)%TORDER.length];applySet();if(setOn)drawSet()}
+function flip(){const k=ROWS[setSel][0];if(k==='term')return cycleTerm(1);if(k==='res')return cycleRes(1);if(k.startsWith('l:'))SET.lang[k.slice(2)]=!SET.lang[k.slice(2)];else if(!RNG[k])SET[k]=!SET[k];applySet();drawSet()}
+function openSet(){if(game||modal||termOn)return;setOn=true;drawSet();setEl.classList.add('on')}
+function closeSet(){setOn=false;setEl.classList.remove('on')}
+function setKey(k){
+  if(k==='F3'||k==='Escape'||k==='q'||k==='Q')return closeSet();
+  const n=ROWS.length,key=ROWS[setSel][0];
+  if(k==='ArrowUp')setSel=(setSel+n-1)%n;
+  else if(k==='ArrowDown')setSel=(setSel+1)%n;
+  else if(k===' '||k==='Enter')return flip();
+  else if(k==='ArrowLeft'||k==='ArrowRight'){
+    if(RNG[key])SET[key]=Math.max(RNG[key][0],Math.min(RNG[key][1],SET[key]+(k==='ArrowLeft'?-1:1)*RNG[key][2]));
+    else if(key==='term')return cycleTerm(k==='ArrowLeft'?-1:1);
+    else if(key==='res')return cycleRes(k==='ArrowLeft'?-1:1);
+    else return;
+  }else return;
+  applySet();drawSet();
+}
+setEl.addEventListener('click',e=>{const r=e.target.closest('.sr');if(!r||e.target.type==='range')return;setSel=+r.dataset.i;flip()});
+try{Object.assign(SET,JSON.parse(localStorage.getItem('ht2')||'{}'))}catch(e){}
+if(!TERMS[SET.term])SET.term='linux';
+SET.lang=Object.assign({},DEFLANG,SET.lang);if(!RES.some(x=>x[0]===SET.res))SET.res='auto';
+SET.fs=Math.max(14,Math.min(48,+SET.fs||24));
+applySet();
+/* defense breach push-bar (double tap Caps Lock) */
+let ct=0;const mac=/Mac|iPhone|iPad/.test(navigator.userAgent);
+const capsTap=()=>{const n=Date.now();if(n-ct<650){ct=0;breach()}else ct=n};
+addEventListener('keyup',e=>{if(mac&&e.key==='CapsLock')capsTap()});
+/* ===== number-key events (1-9, 0, -, =) ===== */
+let bt=0;
+const GL=[...'!@#$%^&*()_+-=[]{};:,.<>/?|~ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'],g1=()=>GL[R(0,GL.length-1)];
+const DEFN=['ICE-WALL','HEURISTIC SCAN','COUNTER-TRACE','PACKET FILTER','HONEYPOT','SENTINEL AI'];
+const WA=['MAINFRAME','SATELLITE UPLINK','DARKNET RELAY','NEURAL CORE','QUANTUM VAULT','ROOT SHELL','KERNEL RING-0','PROXY CHAIN','ADMIN CONSOLE','FIREWALL CORE','BLACK ICE NODE','SYSTEM32 SECTOR','CRYPTO LEDGER'];
+const TARGET=()=>P(WA)+' '+P([()=>R(100,999),()=>'0x'+HX(4),()=>'@'+IP(),()=>'#'+HX(6),()=>'['+IP()+':'+R(20,9999)+']'])();
+const IPX=()=>{let s;do s=[0,0,0,0].map(()=>Math.random()<.5?R(0,255):HX(2)).join('.');while(!/[A-F]/.test(s));return s};
+const box=(cls,t1,t2,center)=>{const L=[t1];if(t2)L.push(t2);const w=Math.max(...L.map(l=>l.length))+4,b='+'+'-'.repeat(w)+'+';return '<div class="'+cls+'"'+(center?' style="text-align:center"':'')+'>'+esc([b,...L.map(l=>'|'+ctr(l,w)+'|'),b].join('\n'))+'</div>'};
+function flash(){}
+const unflash=()=>{};
+
+async function evt(fn){
+  if(state!=='ready'||busy||modal||termOn||game||setOn||pause)return;
+  busy=true;queue.length=0;src.length=0;quiet=false;lastEnter=false;
+  if(mode!=='cmd')setMode('cmd');
+  endLine();
+  try{await fn()}catch(e){console.error(e)}
+  unflash();print();busy=false;newPrompt();
+}
+
+/* 1: access granted */
+async function e1(){
+  print(hl('[*] authenticating ...'));await sleep(350);
+  print(hl('[+] key accepted, escalating privileges'));await sleep(300);
+  print(box('gn','ACCESS GRANTED TO',TARGET()));await sleep(900);
+}
+/* 2: access denied */
+async function e2(){
+  print(hl('[*] authenticating ...'));await sleep(350);
+  print(hl('permission denied (publickey) - trace '+HX(4)));await sleep(300);
+  print(box('rd','ACCESS DENIED TO',TARGET()));await sleep(900);
+}
+/* 3: breached IP protocol */
+async function e3(){
+  print(hl('[*] sniffing packets from '+IP()+' ...'));await sleep(400);
+  print(hl('[+] handshake intercepted, session 0x'+HX(6)));await sleep(300);
+  print(box('cy','BREACHED IP PROTOCOL',IPX()));await sleep(900);
+}
+/* 4: y/n prompt, auto yes */
+const YNQ=[()=>'Disable intrusion detection daemon (ids.d)?',()=>'Overwrite /var/log/auth.log with null bytes?',()=>'Inject payload into kernel module '+P(['netfilter','usbcore','ext4','tcp_cubic'])+'?',()=>'Spoof MAC address '+HX(2)+':'+HX(2)+':'+HX(2)+':'+HX(2)+':'+HX(2)+':'+HX(2)+'?',()=>'Proceed with decrypting '+R(2,900)+' MB vault?',()=>'Route traffic through '+R(3,9)+' proxy relays?',()=>'Wipe trace of '+IP()+' from firewall log?',()=>'Install rootkit ('+R(1,9)+'.'+R(0,9)+'.'+R(0,20)+') now?'];
+async function e4(){
+  for(let i=R(1,3);i>0;i--){
+    const q=hl(P(YNQ)())+' <span class="yl">[y/n]</span> ',d=print(q+'<i class="cs b">&nbsp;</i>');
+    await sleep(R(700,1300));
+    d.innerHTML=q+'<span class="gn">y</span>';await sleep(300);
+    print(hl(P(['[+] done','[+] process '+R(100,9999)+' terminated','[*] '+R(2,99)+' files patched','[+] hook installed at 0x'+HX(6)])));
+    await sleep(400);
+  }
+}
+/* 5: security / government warning, typing locked */
+const AG=[['NATIONAL CYBERCRIME DIVISION','Case file'],['IRONGATE SECURITY SYSTEMS','Incident ID'],['BUREAU OF DIGITAL ENFORCEMENT','Warrant ref'],['BLACKWATCH CYBER DEFENSE','Ticket'],['INTERNATIONAL CYBER TASK FORCE','Order']];
+const MEN=['We know who you are.','Every keystroke is being recorded.','There is no escape from this session.','Your connection has been traced to its origin.','Countermeasures are being deployed against your system.','Law enforcement has been notified.','Do not attempt to disconnect.','Resistance will be met with retaliation.','Your identity is being compiled.','Nothing you delete will be forgotten.','We are already inside your network.'];
+async function e5(){
+  const a=P(AG),T=R(6,11)*1000,ip=IP(),id=HX(8);
+  flash('red');setTimeout(unflash,2200);
+  const lines=['Unauthorized access to a protected system has been detected.',a[1]+' '+id+' has been opened against your connection.','Your address '+ip+' has been logged and forwarded.',...MEN.slice().sort(()=>Math.random()-.5).slice(0,3),'Keyboard input is suspended while your session is verified.'];
+  const t0=Date.now();let d;
+  while(Date.now()-t0<T){
+    /* the whole warning repeats every 2 seconds */
+    const c0=Date.now();
+    if(d)d.innerHTML='<span class="yl">INPUT LOCKED</span>';
+    print(box('rd','!! WARNING !!',a[0],true));
+    for(const l of lines){print('<span class="rd">'+esc(l)+'</span>');await sleep(90)}
+    d=print();
+    while(Date.now()-c0<2000&&Date.now()-t0<T){d.innerHTML='<span class="yl">INPUT LOCKED</span> - verifying session ... '+Math.ceil((T-(Date.now()-t0))/1000)+'s';await sleep(100)}
+  }
+  d.innerHTML=tag(' OK ','g')+' verification bypassed - input restored';
+  await sleep(500);
+}
+/* 6: password prompt, cracked with breaching methods */
+const METH=['dictionary attack','rainbow table lookup','brute-force','hash collision','keylogger replay','credential stuffing','side-channel timing','salt reversal'];
+async function e6(){
+  const pw=[...Array(R(7,10))].map(()=>P([...'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789@#$%'])).join(''),user=P(USERS);
+  print('login: '+esc(user));
+  const pd=print(),md=print();
+  let lock=0;
+  const draw=()=>{pd.innerHTML='password: '+[...pw].map((c,i)=>i<lock?'<span class="gn">'+esc(c)+'</span>':i===lock?'<span class="pu">'+esc(g1())+'</span>':'<span class="gy">*</span>').join('')};
+  draw();await sleep(600);
+  let m=P(METH);
+  for(lock=0;lock<pw.length;lock++){
+    m=P(METH);
+    for(let t=R(5,14);t>0;t--){draw();md.innerHTML='<span class="cy">['+m+']</span> trying '+esc(G(R(6,14)))+' ... <span class="rd">FAIL</span>';await sleep(60)}
+    print(hl('[+] position '+(lock+1)+'/'+pw.length+' recovered via '+m));
+  }
+  draw();md.innerHTML=tag(' OK ','g')+' hash verified';await sleep(350);
+  print(box('gn','PASSWORD MATCH',user+' - access granted',false));await sleep(800);
+}
+
+/* 7: installing random things */
+const PK=['quantum-proxy','rootkit-lite','neural-crack','darknet-relay','kernel-inject','ghost-shell','zero-day-toolkit','packet-forge','cipher-breaker','stealth-daemon','mainframe-sdk','deepscan'];
+async function e7(){
+  const pk=PK.slice().sort(()=>Math.random()-.5).slice(0,R(2,4)).map(p=>p+' ('+R(1,9)+'.'+R(0,9)+'.'+R(0,20)+')'),pm=TERM().pm;
+  if(pm==='apt'){
+    print(hl('Reading package lists... Done'));await sleep(300);
+    print(hl('Building dependency tree... Done'));await sleep(300);
+    print('The following NEW packages will be installed:');
+    for(const p of pk){print('  <span class="cy">'+esc(p)+'</span>');await sleep(90)}
+    print('Need to get '+R(2,900)+' MB of archives.');await sleep(400);
+    for(let i=0;i<pk.length;i++){
+      print(hl('Get:'+(i+1)+' http://mirror.'+P(['darknet','shadow','nexus'])+'.net/pool '+pk[i].split(' ')[0]+' ['+R(20,9000)+' kB]'));
+      await bar('',R(900,1800),false,'Downloading '+pk[i]);
+    }
+    for(const p of pk){print('Unpacking '+esc(p)+' ...');await sleep(R(120,260));print('Setting up '+esc(p.split(' ')[0])+' ... '+tag(' OK ','g'));await sleep(R(80,200))}
+  }else{
+    for(const p of pk){
+      const nm=p.split(' ')[0],ver=p.match(/\((.*)\)/)[1],mir=P(['darknet','shadow','nexus']);
+      if(pm==='winget'){print(hl('Found '+nm+' [Nightfall.'+nm+'] Version '+ver));await sleep(200);print('This application is licensed to you by its owner.');await sleep(150);await bar('',R(900,1800),false,'Downloading https://mirror.'+mir+'.net/'+nm);print('Successfully verified installer hash');await sleep(150);print('Starting package install...');await sleep(R(300,600));print(tag(' OK ','g')+' Successfully installed')}
+      else if(pm==='brew'){print('<span class="gn">==&gt;</span> Fetching '+esc(nm));await sleep(200);print('<span class="gn">==&gt;</span> Downloading https://mirror.'+mir+'.net/'+esc(nm));await bar('',R(900,1800),false,'Downloading '+nm+' '+ver);print('<span class="gn">==&gt;</span> Pouring '+esc(nm)+'--'+ver+'.bottle.tar.gz');await sleep(R(200,500));print('/opt/homebrew/Cellar/'+esc(nm)+'/'+ver+': '+R(8,400)+' files, '+(R(10,900)/10).toFixed(1)+'MB')}
+      else{print('Installing '+esc(nm)+' ('+ver+') ...');await bar('',R(900,1800),false,'Copying '+nm);print(tag(' OK ','g')+' '+esc(nm)+' installed')}
+      await sleep(R(80,200));
+    }
+  }
+  print(tag(' DONE ','g')+' '+hl('installation complete, '+pk.length+' packages installed'));await sleep(500);
+}
+
+/* 8: BIOS style report */
+async function e8(){
+  const OK=()=>tag(' OK ','g'),mac=()=>[...Array(6)].map(()=>HX(2)).join(':');
+  const chk=async(label,res)=>{const d=print(),n=R(5,12);for(let k=1;k<=n;k++){d.innerHTML=esc(label)+' '+'.'.repeat(k);await sleep(55)}d.innerHTML=hl(label)+' '+'.'.repeat(n)+' '+res};
+  print(tag(' MAINFRAME-'+R(100,999)+' BIOS v'+R(1,4)+'.'+R(10,99)+' ','b'));
+  print('Copyright (C) 1984-'+(1990+R(0,9))+' Quantum Systems Inc.');
+  print('BIOS ID : '+HX(2)+'/'+HX(2)+'/'+(1995+R(0,9))+'-'+HX(8)+'-'+HX(4)+'  Build '+R(1000,9999));print();await sleep(300);
+  print('CPU    : '+P(['Neural-X','Cyrix 6x86','Quantum Core','Pentium-Z'])+' @ '+R(100,999)*10+' MHz  x'+P([1,2,4,8,16])+' cores');await sleep(200);
+  print('Cache  : L1 '+P([16,32,64])+'K  L2 '+P([256,512,1024,2048])+'K  L3 '+P([0,4096,8192,16384])+'K');await sleep(150);
+  await chk('Loading CPU microcode rev 0x'+HX(4),OK());
+  const mem=R(4,64)*1024,d=print();
+  for(let k=0;k<mem;k+=Math.ceil(mem/26)){d.innerHTML='Memory Test : <span class="cy">'+k+'K</span>';await sleep(45)}
+  d.innerHTML='Memory Test : <span class="cy">'+mem+'K</span> '+OK();await sleep(250);
+  const dn=R(2,4);
+  for(let i=0;i<dn;i++){print('DIMM'+i+'   : '+R(1,16)*512+' MB '+P(['DDR2-800','DDR3-1600','DDR4-3200','QDR-9000'])+' '+OK());await sleep(150)}
+  await chk('Shadowing system BIOS and video BIOS',OK());
+  await chk('Extended memory (XMS) and cache controller',OK());print();
+  print('<span class="cy">Detecting drives</span>');
+  const drv=[['Primary master  ',P(['WDC WD800BB','ST380011A','QUANTUM FIREBALL'])+'  '+R(20,500)+' GB'],['Primary slave   ',P(['None','CD-ROM 52X','Tape Drive DAT-72'])],['Secondary master',P(['None','DVD-RW 16X','ZIP-250','None'])],['Secondary slave ',P(['None','None','CD-ROM 40X'])]];
+  for(const [n,v] of drv){const x=print(n+' : <span class="cy">'+'|/-\\'[0]+'</span> detecting');for(let k=0;k<R(4,8);k++){x.innerHTML=n+' : <span class="cy">'+'|/-\\'[k%4]+'</span> detecting';await sleep(70)}x.innerHTML=esc(n+' : '+v);await sleep(60)}
+  for(let i=0;i<R(1,3);i++){print('SATA port '+i+'      : '+P(['SSD','HDD 7200rpm','HDD 15000rpm','NVMe'])+'  '+R(64,2000)+' GB  '+tag(' OK ','g'));await sleep(130)}
+  print('Floppy drive A  : '+P(['1.44M, 3.5"','None','1.2M, 5.25"']));await sleep(120);
+  print('USB devices     : '+R(0,6)+' found');await sleep(120);
+  print('Keyboard        : <span class="gn">detected</span>   PS/2 mouse : '+P(['<span class="gn">detected</span>','<span class="rd">not found</span>']));print();await sleep(200);
+  print('<span class="cy">Video / Ports</span>');
+  print('Video adapter   : '+P(['VGA compatible','SVGA-9000','Voodoo-3D','NeuralGPU X2'])+'  '+P([2,4,8,16,64,256])+' MB VRAM');await sleep(130);
+  print('Serial ports    : COM1 3F8h  COM2 2F8h');await sleep(100);
+  print('Parallel port   : LPT1 378h  '+P(['ECP','EPP','SPP']));await sleep(100);
+  print('Network         : MAC '+mac()+'  link '+P(['10','100','1000'])+' Mbps '+P(['full','half'])+' duplex');await sleep(130);
+  print('PXE ROM v'+R(1,3)+'.'+R(0,9)+' loaded, boot agent '+tag(' OK ','g'));print();await sleep(220);
+  print('<span class="cy">Hardware monitor</span>');
+  const ct=R(32,78);
+  print('CPU temperature : <span class="'+(ct>70?'rd':'gn')+'">'+ct+' C</span>   System : '+R(28,50)+' C');await sleep(110);
+  print('CPU fan         : '+R(1800,5200)+' RPM   Chassis fan : '+R(900,2400)+' RPM');await sleep(110);
+  print('Vcore '+(R(100,140)/100).toFixed(2)+' V   +3.3V '+(R(318,342)/100).toFixed(2)+' V   +5V '+(R(485,515)/100).toFixed(2)+' V   +12V '+(R(1170,1230)/100).toFixed(2)+' V');await sleep(200);
+  print();
+  await chk('TPM module '+P(['1.2','2.0','2.0']),'<span class="gn">detected</span> '+OK());
+  await chk('Quantum encryption coprocessor',OK());
+  await chk('Chassis intrusion switch',P(['<span class="gn">closed</span>','<span class="rd">OPEN</span>','<span class="gn">closed</span>']));
+  print();
+  print('<span class="cy">Bus Dev Fn  Vendor  Device  Class                IRQ</span>');
+  const pn=R(4,7);
+  for(let i=0;i<pn;i++){print(String(R(0,3)).padStart(3)+' '+String(R(0,31)).padStart(3)+' '+String(R(0,7)).padStart(2)+'  '+HX(4).toLowerCase().padEnd(8)+HX(4).toLowerCase().padEnd(8)+P(['Network controller','VGA compatible','IDE interface','USB controller','Host bridge','Crypto engine']).padEnd(21)+R(3,15));await sleep(120)}
+  print();
+  await chk('Verifying DMI pool data','Update Success');
+  await chk('Initializing ACPI tables and APM',OK());
+  await chk('Plug and Play ESCD update',OK());print();
+  print(hl('Boot sequence: '+P(['HDD-0','NETWORK (PXE)','DARKNET RELAY','USB-HDD']))+' ... '+OK());
+  print('<span class="yl">Press DEL to enter SETUP, F12 for boot menu</span>');await sleep(700);
+}
+/* 9: connection protocol with computer / server icons */
+const IC={
+  pc:['.------------.','| C:\\>_      |','|            |',"'------------'",'   _|____|_   ','  [________]  '],
+  srv:['.------------.','| [==]  o o  |','| [==]  o o  |','| [==]  o o  |',"'------------'",'  ||      ||  ']
+};
+async function e9(){
+  const A=IC[P(['pc','pc','srv'])],B=IC[P(['srv','srv','pc'])],W=24,lip=IP(),rip=IP(),proto=P(['QSP/2.1','GHOST-TCP','DARKLINK','VPN-X9','SSH-Q']),port=R(20,9999);
+  const d=print();
+  const frame=(on,t)=>{
+    const rows=[];
+    for(let i=0;i<6;i++){
+      let mid=' '.repeat(W);
+      if(i===1)mid=ctr(proto,W);
+      if(i===2){if(on)mid='<'+'='.repeat(W-2)+'>';else{const a=[...'.'.repeat(W)];a[t%W]='>';a[(t+8)%W]='>';a[(t+16)%W]='>';mid=a.join('')}}
+      if(i===3)mid=ctr(on?'CONNECTED':'connecting...',W);
+      rows.push(A[i]+mid+B[i]);
+    }
+    rows.push(ctr(lip,14)+' '.repeat(W)+ctr(rip,14));
+    d.innerHTML='<span class="'+(on?'gn':'cy')+'">'+esc(rows.join('\n'))+'</span>';
+  };
+  const steps=['[*] resolving '+rip+' ...','[*] SYN -> '+rip+':'+port,'[*] SYN/ACK received, '+R(8,300)+' ms','[*] negotiating '+proto+' cipher suite','[*] quantum key exchange 0x'+HX(8)];
+  for(let t=0;t<30;t++){frame(false,t);if(t%6===5)print(hl(steps[(t/6)|0]));await sleep(90)}
+  frame(true,0);flash('wf');
+  for(const l of ['Protocol : '+proto,'Local    : '+lip,'Remote   : '+rip+':'+port,'Latency  : '+R(4,300)+' ms','Cipher   : AES-4096-GCM','Hops     : '+R(2,14),'Session  : 0x'+HX(6)]){print(hl(l));await sleep(110)}
+  print(tag(' LINK ','g')+' '+hl('connection established - session open'));await sleep(700);
+}
+
+/* 0: system corruption - type the purge codes to push it back */
+async function e0(){
+  let level=70,typed=0,codes=0,over=false,code='';
+  const newCode=()=>{code=P(['PURGE','FLUSH','RESTORE','SANITIZE','REBOOT','PATCH'])+'-'+HX(4);typed=0};
+  newCode();
+  const h=print(),c=print();h.classList.add('nj');c.classList.add('nj');
+  flash('red');
+  const crt=$('#crt'),orig=new Map();
+  game=k=>{if(over)return;typed++;if(typed>=code.length){level=Math.max(0,level-22);codes++;newCode()}};
+  const draw=()=>{
+    h.innerHTML='<span class="rd">!! SYSTEM CORRUPTION !!</span> <span class="pb wd rd"><i style="width:'+level+'%"></i></span> '+Math.round(level)+'%';
+    c.innerHTML='<span class="yl">TYPE PURGE CODE:</span> <span class="gn">'+esc(code.slice(0,typed))+'</span><span class="rd">'+esc(code.slice(typed))+'</span>';
+  };
+  const jumble=()=>{
+    for(const d of [...scr.children].slice(-32)){
+      if(d.classList.contains('nj'))continue;
+      if(!orig.has(d))orig.set(d,d.innerHTML);
+      if(Math.random()<level/100+.1)d.textContent=[...d.textContent].map(ch=>ch===' '||Math.random()>level/100+.15?ch:g1()).join('');
+    }
+  };
+  while(level>0){
+    level=Math.min(100,level+.35);
+    draw();jumble();
+    
+    await sleep(50);
+  }
+  over=true;game=null;crt.classList.remove('shk');unflash();
+  for(const [d,html] of orig)d.innerHTML=html;
+  draw();h.innerHTML=tag(' OK ','g')+' '+hl('corruption purged - system restored');c.innerHTML=hl('[+] '+codes+' purge codes accepted');
+  flash('wf');await sleep(800);
+}
+
+/* -: firewall breach */
+async function eFw(){
+  print(tag(' ALERT ','y')+' '+hl('firewall detected at '+IP()+' - probing rules'));await sleep(400);
+  const n=R(3,5);
+  for(let i=1;i<=n;i++){
+    await bar('',R(900,1700),false,'breaching layer '+i+'/'+n+' : '+P(DEFN));
+    print(tag(' BREACHED ','g')+' '+hl('rule 0x'+HX(4)+' bypassed'));await sleep(150);
+  }
+  flash('wf');print(box('gn','FIREWALL BREACHED','perimeter down - '+IP()));await sleep(900);
+}
+
+/* =: random ascii art */
+const ART=[
+String.raw`      _______________
+     /               \
+    /   ___     ___   \
+   |   /   \   /   \   |
+   |   \___/ _ \___/   |
+    \       / \       /
+     \_     \_/     _/
+       |  |_|_|_|  |
+       |___________|`,
+String.raw`        .--------.
+       /  .----.  \
+      |  /      \  |
+      |  |      |  |
+    .-'--'------'--'-.
+    |                |
+    |       ()       |
+    |       ||       |
+    |                |
+    '----------------'`,
+String.raw`        _.-''''''-._
+     .-'   _.--._   '-.
+   .'    .'  __  '.    '.
+  <     |   (  )   |     >
+   '.    '.  '--'  .'   .'
+     '-._   '--'   _.-'
+         ''-....-''`
+];
+function mandel(){
+  const W=64,H=22,cx=P([-.75,-.74,-.1,-1.25]),cy=P([0,.1,.65,.02]),z=P([1.6,.5,.2]),ramp=' .:-=+*#%@',o=[];
+  for(let y=0;y<H;y++){let s='';for(let x=0;x<W;x++){
+    const a=cx+(x/W-.5)*z*3,b=cy+(y/H-.5)*z*1.7;let zr=0,zi=0,i=0;
+    while(i<40&&zr*zr+zi*zi<4){[zr,zi]=[zr*zr-zi*zi+a,2*zr*zi+b];i++}
+    s+=ramp[Math.floor(i/41*ramp.length)];
+  }o.push(s)}
+  return o.join('\n');
+}
+function plasma(){
+  const W=64,H=20,ramp=' .:-=+*#%@',o=[],p=R(1,9),q=R(1,9);
+  for(let y=0;y<H;y++){let s='';for(let x=0;x<W;x++){
+    const v=(Math.sin(x/p)+Math.sin(y/q*2)+Math.sin((x+y)/(p+q))+Math.sin(Math.hypot(x-W/2,(y-H/2)*2)/4)+4)/8;
+    s+=ramp[Math.min(9,Math.floor(v*10))];
+  }o.push(s)}
+  return o.join('\n');
+}
+async function eArt(){
+  const art=P([...ART,mandel,plasma]),t=typeof art==='function'?art():art,c=P(['gn','cy','pu','yl','rd']);
+  for(const l of t.split('\n')){print('<span class="'+c+'">'+esc(l)+'</span>');await sleep(45)}
+  await sleep(600);
+}
+
+const EVK={'1':e1,'2':e2,'3':e3,'4':e4,'5':e5,'6':e6,'7':e7,'8':e8,'9':e9,'0':e0,'-':eFw,'=':eArt};
+/* defense fight: lives in the terminal, defense "code" scrolls in a top-right overlay */
+const DCODE=[n=>'if (intrusion.detected) {',n=>'  trace.route(src_ip, hops='+R(3,12)+');',n=>'  firewall.raise(level='+R(2,9)+');',n=>'  ice.deploy("'+n+'", session);',n=>'  counter_hack(0x'+HX(8)+');',n=>'  kill(pid='+R(100,9999)+');',n=>'  while (!blocked) rotate_keys();',n=>'  honeypot.spawn('+IP()+');',n=>'  alert("'+n+'", CRITICAL);',n=>'}',n=>'return lock_session(0x'+HX(4)+');',n=>'for (i=0;i<'+R(64,4096)+';i++) flood(src);',n=>'void '+n.toLowerCase().replace(/[^a-z]/g,'_')+'_tick(void) {'];
+const ACODE=[()=>'ice.bypass(0x'+HX(8)+');',()=>'inject(pid='+R(100,9999)+', shellcode);',()=>'sock.send(forge_packet('+R(1,255)+'));',()=>'while (!root) crack(hash_'+HX(4)+');',()=>'trace.spoof("'+IP()+'");',()=>'kernel.patch(0x'+HX(6)+', NOP);',()=>'decrypt(vault, key_'+HX(4)+');',()=>'firewall.rules.flush();',()=>'proxy.rotate(hops='+R(2,9)+');',()=>'for (i=0;i<'+R(64,4096)+';i++) probe(port+i);'];
+function breach(){
+  if(state!=='ready'||busy||modal||termOn||game||setOn||pause)return;
+  modal=true;queue.length=0;if(mode!=='cmd')setMode('cmd');endLine();
+  print();print(tag(' ALERT ','r')+' '+hl('intrusion detected - defense protocols engaged'));
+  const hd=print(),br=print(),ec=print();
+  let p=25,nm=P(DEFN),t0=Date.now(),nxt=t0+R(2000,3500),sEnd=0,over=false,txt='',acc=0;
+  /* defense code is plain terminal output, scrolling in above the status lines */
+  const addLine=(t,hot)=>{const e=document.createElement('div');e.innerHTML=hl(t);if(hot)e.className='rd';scr.insertBefore(e,hd);while(scr.children.length>150)scr.firstChild.remove()};
+  let snip=P(ACODE)(),si=0;
+  game=k=>{if(over)return;p+=1.5;si+=R(1,3);if(si>snip.length+3){snip=P(ACODE)();si=0}txt=snip.slice(0,si)};
+  const iv=setInterval(()=>{
+    const n=Date.now(),el=(n-t0)/1000;
+    if(n>nxt){sEnd=n+R(1000,1800);nxt=sEnd+R(1800,3600);nm=P(DEFN)}
+    const s=n<sEnd,d=Math.min(15,10+el*.4)*(s?1.4:1);
+    p-=d*.05;
+    acc+=s?.5:.2;while(acc>=1){acc--;addLine(P(DCODE)(nm),s)}
+    const pct=Math.max(0,Math.min(100,p));
+    hd.innerHTML=s?'<span class="rd">!! SURGE: '+esc(nm)+'</span>':'<span class="cy">ACTIVE: '+esc(nm)+'</span>';
+    br.innerHTML='<span class="gn">YOU</span> <span class="pb wd '+(s?'rd':'gn')+'"><i style="width:'+pct+'%"></i></span> <span class="rd">DEFENSE</span> '+Math.round(pct)+'%';
+    ec.innerHTML='<span class="cy">attack&gt;</span> '+hl(txt);
+    if(p>=100||p<=0)fin(p>=100);
+  },50);
+  function fin(w){
+    clearInterval(iv);game=null;over=true;
+    hd.innerHTML=w?'<span class="gn">DEFENSES BREACHED</span>':'<span class="rd">TRACE COMPLETE - LINK SEVERED</span>';
+    setTimeout(()=>{
+      modal=false;
+      print(w?tag(' OK ','g')+' '+hl('defense protocols breached - root access'):tag(' FAIL ','r')+' '+hl('trace complete - connection refused'));
+      print();newPrompt();
+    },1200);
+  }
+}
+showHelp();boot();
+</script>
+</body>
+</html>
